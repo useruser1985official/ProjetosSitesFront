@@ -35,7 +35,7 @@
 
 <h3>Evolução da Internet</h3>
 
-<p>A história da internet discada até a DSL, resumidamente é isso:</p>
+<p>A história da internet discada até a fibra óptica, resumidamente é isso:</p>
 
 <ul>
     <li><b>Anos 1970 e 1980 (Acopladores Acústicos):</b> A conexão com os computadores nessa época era feita ligando pra um provedor e colocando o próprio monofone do telefone fixo sobre uma base que ouvia e emitia sons (bipes e chiados) que eram traduzidos pra dados e vice-versa.</li>
@@ -79,7 +79,125 @@
 
 <p>Resumindo: a evolução foi da comunicação por voz (1G) para mensagens (2G), internet móvel (3G), banda larga móvel (4G) e conectividade avançada em tempo real (5G).</p>
 
+<h3>IPv6: Prefixo de Roteamento, Sub-Rede e Interface ID</h3>
 
+<p>Num endereço IPv6, temos esses três elementos:</p>
+
+<ul>
+    <li><b>Prefixo de Roteamento:</b> Identifica a rede global ou local onde o dispositivo está conectado, atuando como o "código da área".</li>
+    <li><b>ID da Sub-rede:</b> Permite dividir redes maiores em segmentos menores para melhor gerenciamento.</li>
+    <li><b>Interface ID:</b> Identifica unicamente a interface de rede dentro da sub-rede específica.</li>
+</ul>
+
+<p>Veja, por exemplo, o IP <code>2001:db8:abcd:0012::1</code>, o prefixo dele, sendo <code>/64</code>, é <code>2001:db8:abcd:0012::</code>, com a seguinte decomposição:</p>
+
+<ul>
+    <li><code>2001:db8</code>: Prefixo Global (IANA).</li>
+    <li><code>abcd:0012</code>: ID da sub-rede.</li>
+    <li><code>::1</code>: Interface ID do host.</li>
+</ul>
+
+<p>As vantagens do /64 é que ele é recomendado pela IETF, facilita SLAAC (que permite configurar um endereço IPv6 sem precisar de um servidor DHCPv6) e dispensa NAT em redes globais.</p>
+
+<p>PS: A interface ID é gerado automaticamente, muitas vezes a partir do endereço MAC da interface, ou pode ser configurado manualmente.</p>
+
+<p>Esse é o comparativo dos escopos IPv6:</p>
+
+<table>
+    <tr>
+        <th>Escopo</th>
+        <th>Prefixo</th>
+        <th>Função</th>
+        <th>Observação</th>
+    </tr>
+    <tr>
+        <td><b>Link-local</b></td>
+        <td><code>fe80::/10</code></td>
+        <td>Comunicação no mesmo enlace físico</td>
+        <td>Criado automaticamente</td>
+    </tr>
+    <tr>
+        <td><b>ULA (Unique Local Address)</b></td>
+        <td><code>fc00::/7</code></td>
+        <td>Endereços privados internos</td>
+        <td>Similar ao 192.168.x.x IPv4</td>
+    </tr>
+    <tr>
+        <td><b>Global</b></td>
+        <td><code>2000::/3</code></td>
+        <td>Endereços roteáveis na internet</td>
+        <td>Equivalente ao IP público IPv4</td>
+    </tr>
+</table>
+
+<h3>Sub-Redes IPv6</h3>
+
+<p>Uma rede IPv6 pode ser dividida em múltiplas sub-redes para organizar setores, departamentos ou ambientes. Cada sub-rede possui seu próprio prefixo, e o padrão mais utilizado é o <code>/64</code>, garantindo estrutura escalável e endereçamento abundante. Exemplo: A rede <code>2001:db8:1234::/48</code> pode ser subdividida em diversas redes /64.</p>
+
+<p>Um endereço IPv6 é composto por três partes distintas. Veja o exemplo abaixo com 2001:0db8:1234:0002:0000:0000:0000:0001/64:</p>
+
+<ul>
+    <li><b>Global Routing Prefix (</b><code>2001:0db8:1234</code><b>):</b> Identifica a organização ou provedor.</li>
+    <li><b>Subnet ID (</b><code>0002</code><b>):</b> Identifica a sub-rede específica.</li>
+    <li><b>Interface ID (</b><code>0000:0000:0000:0001</code><b>):</b> Identifica o dispositivo na rede.</li>
+</ul>
+
+<p>Com a rede <code>2001:db8:1234::/48</code>, o quarto bloco hexadecimal é usado para identificar cada sub-rede. Utilizando <code>/64</code>, temos:</p>
+
+<table>
+    <tr>
+        <th>Sub-Rede</th>
+        <th>Prefixo</th>
+    </tr>
+    <tr>
+        <td>Administração</td>
+        <td><code>2001:db8:1234:0001::/64</code></td>
+    </tr>
+    <tr>
+        <td>Laboratório</td>
+        <td><code>2001:db8:1234:0002::/64</code></td>
+    </tr>
+    <tr>
+        <td>Alunos</td>
+        <td><code>2001:db8:1234:0003::/64</code></td>
+    </tr>
+    <tr>
+        <td>Servidores</td>
+        <td><code>2001:db8:1234:0004::/64</code></td>
+    </tr>
+</table>
+
+<p>Distribuição dos 128 bits:</p>
+
+<ul>
+    <li><b>48 bits:</b> Prefixo da organização.</li>
+    <li><b>16 bits:</b> Identificação da sub-rede.</li>
+    <li><b>64 bits:</b> Interface/dispositivo.</li>
+</ul>
+
+<h3>O que é NAT?</h3>
+
+<p>NAT é a sigla para Network Address Translation, que significa tradução de endereços de rede. É uma técnica usada nos roteadores para permitir que vários dispositivos de uma rede interna (privada) compartilhem um único endereço IP público para acessar a internet.</p>
+
+<p>Por que o NAT é importante? Por esses motivos:</p>
+
+<ul>
+    <li><b>Endereços IP Limitados:</b> Os endereços IP públicos disponíveis na internet são recursos limitados e escassos. O IPv4 possui apenas cerca de 4,3 bilhões de endereços possíveis.</li>
+    <li><b>Compartilhamento Eficiente:</b> Com NAT, várias máquinas em uma rede local (como na sua casa ou empresa) podem acessar a internet usando apenas um IP público.</li>
+    <li><b>Economia de Recursos:</b> Permite que organizações e residências economizem custos, eliminando a necessidade de contratar múltiplos endereços públicos com os provedores.</li>
+</ul>
+
+<p>Num exemplo do dia a dia, você está em casa com vários dispositivos conectados a mesma rede:</p>
+
+<ul>
+    <li><b>Celular:</b> <code>192.168.0.2</code>.</li>
+    <li><b>Notebook:</b> <code>192.168.0.3</code>.</li>
+    <li><b>Smart TV:</b> <code>192.168.0.4</code>.</li>
+</ul>
+
+<p>Todos os IPs acima são privados, e todos os dispositivos listados estão conectados ao roteador, que possui um único IP público, como <code>189.45.76.3</code>. Quando esses dispositivos acessam a internet, o roteador usa NAT para traduzir os IPs internos para o IP público, permitindo a comunicação.</p>
+
+<p>Existe também o CGNAT, que é um recurso usado por provedores de internet para compartilhar um mesmo endereço IPv4 público entre vários clientes simultaneamente, contornando o esgotamento dos endereços IPv4.</p>
 
 <ul>
     <li><a href="tudo-sobre-redes-14.html">Parte Anterior da Matéria!</a></li>

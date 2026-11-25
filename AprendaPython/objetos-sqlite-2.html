@@ -62,7 +62,7 @@ def main():
     while True:
         exibirMenu()
 
-        opcao = str(input("Escolha uma opção: ")).strip()[0]
+        opcao = str(input("Escolha uma opção: ")).strip()
 
         match opcao:
             case "1":
@@ -161,7 +161,7 @@ def main():
     while True:
         exibirMenu()
 
-        opcao = str(input("Escolha uma opção: ")).strip()[0]
+        opcao = str(input("Escolha uma opção: ")).strip()
 
         match opcao:
             case "1":
@@ -228,7 +228,7 @@ def cadastroEmMassa():
             # executemany executa várias vezes
             cur.executemany("insert into pessoas (cod, nome, altura) values (?, ?, ?)", cadPessoas)
     except sqlite3.Error as erro:
-        print("[ERRO] Falha ao fazer cadastro em massa")
+        print("[ERRO] Falha ao fazer cadastro em massa!")
 </code>
 </pre>
 

@@ -495,6 +495,16 @@
 
 <p>Podemos fazer o teste da cartinha ou o ping em cada uma das VLANs.</p>
 
+<h3>Simulação Rede IPv6</h3>
+
+<p>Monte uma rede com um switch 2960 e dois PCs, e ligue eles ao switch com os cabos correspondentes.</p>
+
+<p>Para configurar o IPv6, vamos em Desktop e IP Configuration, no IPv6 teremos já configurado o Link Local Address (começando com <code>fe80::</code>), não mexa nesse. O nosso IP global configurado em IPv6 Address será <code>2001::0001/64</code> no primeiro PC e <code>2001::0002/64</code> no segundo.</p>
+
+<p>Em Simulation, vamos usar o protocolo ICMPv6 para fazer o teste da cartinha. Em Edit Filter, vá na aba IPv6 e desmarque todas as opções, deixando apenas o ICMPv6.</p>
+
+<p>Em Realtime, podemos usar o ping, no primeiro computador, digite apenas ping 2001::0002 para <q>pingar</q> o segundo computador.</p>
+
 <ul>
     <li><a href="tudo-sobre-packettracer-3.html">Parte Anterior da Matéria!</a></li>
     <!--<li><a href="tudo-sobre-packettracer-4.html">Continuação da Matéria!</a></li>-->

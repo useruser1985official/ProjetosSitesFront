@@ -35,7 +35,7 @@
 <pre>
 <code>
 def listarPessoas() -&gt; bool:
-    print("=== LISTAGEM COMPLETA DE PESSOAS CADASTRADAS ===")
+    print("=== LISTAGEM DE PESSOAS CADASTRADAS ===")
     try:
         with sqlite3.connect(NOME_BANCO) as db:
             cur = db.cursor()
@@ -45,13 +45,13 @@ def listarPessoas() -&gt; bool:
             primeiro = cur.fetchone()
 
             if not primeiro:
-                print("[AVISO] Nenhuma pessoa foi cadastrada até agora.")
+                print("[AVISO] Nenhuma pessoa foi cadastrada até agora!")
 
                 return True
 
             print("=" * 45)
             print(f"{'CÓDIGO':&lt;7} {'NOME':&lt;28} {'ALTURA':&gt;8}")
-            print(f"-" * 45)
+            print("-" * 45)
 
             vCod, vNome, vAltura = primeiro # Retorna uma coleção
             print(f"{vCod:&lt;7} {vNome:&lt;28} {vAltura:&gt;6}m")
@@ -92,13 +92,13 @@ def buscarPessoaPorNome() -&gt; bool:
             primeiro = cur.fetchone()
 
             if not primeiro:
-                print("[AVISO] Nenhuma pessoa foi cadastrada até agora.")
+                print("[AVISO] Nenhuma pessoa foi cadastrada até agora!")
 
                 return True
 
             print("=" * 45)
             print(f"{'CÓDIGO':&lt;7} {'NOME':&lt;28} {'ALTURA':&gt;8}")
-            print(f"-" * 45)
+            print("-" * 45)
 
             vCod, vNome, vAltura = primeiro # Retorna uma coleção
             print(f"{vCod:&lt;7} {vNome:&lt;28} {vAltura:&gt;6}m")
@@ -117,6 +117,62 @@ def buscarPessoaPorNome() -&gt; bool:
 </pre>
 
 <p>PS: Podemos usar a biblioteca rich para mostrar os cadastros numa tabela. Lembre-se também de que a porcentagem no SQL é um curinga que significa de zero a infinitos caracteres antes e após o termo que fica entre eles. E o SQLite difere letras acentuadas, mas não difere maiúsculas e minúsculas.</p>
+
+<h3>Excluindo Registros com Segurança usando SQLite</h3>
+
+<p>Continuando o projeto, vamos primeiro listar todos os registros, perguntar qual registro será excluído, buscar os dados no banco, e pedir confirmação da exclusão, e depois excluir o registro especificado.</p>
+
+<p>Vamos excluir os registros de forma segura usando o comando SQL <code>delete</code> em excluirPessoa(), deixe o método assim:</p>
+
+<pre>
+<code>
+def excluirPessoa() -&gt; bool:
+    print("=== EXCLUSÃO DE PESSOAS ===")
+
+    listarPessoas()
+
+    entrCod = str(input("Informe o código da pessoa a ser excluída: ")).strip()
+
+    if not entrCod.isdigit():
+        print("[ERRO] Código inválido!")
+
+        return False
+
+    vCod = int(entrCod)
+
+    try:
+        with sqlite3.connect(NOME_BANCO) as db:
+            cur = db.cursor()
+
+            cur.execute("select nome, altura from pessoas where cod = ?", (vCod,))
+
+            pessoa = cur.fetchone()
+
+            if not pessoa:
+                print(f"[ERRO] Pessoa com código {vCod} não encontrada!")
+
+                return False
+
+            vNome, vAltura = pessoa
+
+            print(f"\nEncontrei o registro {vNome} com {vAltura:.2f}!")
+
+            conf = str(input("Tem certeza que deseja excluir? [S/N] ")).strip().upper()[0]
+
+            if conf != "S":
+                print("[AVISO] Exclusão foi cancelada!")
+
+                return True
+
+            cur.execute("delete from pessoas where cod = ?", (vCod,))
+
+            print(f"[AVISO] Acabei de excluir os dados de {vNome}!")
+
+            return True
+    except sqlite3.Error as erro:
+        print(f"[ERRO] Falha ao excluir: {erro}!")
+</code>
+</pre>
 
 <ul>
     <li><a href="objetos-sqlite-2.html">Parte Anterior da Matéria!</a></li>

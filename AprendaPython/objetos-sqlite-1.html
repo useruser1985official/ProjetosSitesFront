@@ -235,7 +235,7 @@ with sqlite3.connect("meubanco.db3") as banco:
     cur.execute("select * from amigos") # Aqui vai qualquer comando de SQL
 
     for amigo in cur:
-        print(f"{amigo['nome']} nasceu em {amigo['nacimento']}")
+        print(f"{amigo['nome']} nasceu em {amigo['nacimento']}") # Erro proposital
 
 print("ACABOU!") # Tá fora do with
 </code>
