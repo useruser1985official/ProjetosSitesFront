@@ -39,7 +39,7 @@ print(estado) # Exibe RJ
 </code>
 </pre>
 
-<p>Para guardarmos vários valores usamos variáveis compostas (como uma sequência de caixinhas com o nome <q>estados</q>), onde podemos colocar em cada uma delas um valor, com índices numerados a partir do 0 (como RJ, SP e CE), e ao acessar algo como <code>estados[2]</code> acessaremos o valor na <q>caixinha</q> 2 (no caso, CE), e podemos substituir esses valores também, isso no Python é o princípio de lista. Também temos os dicionários, onde podemos ter índices de nomes literais (como uma sequência de caixinhas com o nome <q>aluno</q> e índices como <q>nome</q>, <q>turma</q>, <q>nota</q> e <q>ativo</q>. Tanto em listas quanto em dicionários podemos ter valores de vários tipos numa mesma lista ou dicionário. Exemplos:</p>
+<p>Para guardarmos vários valores usamos variáveis compostas (como uma sequência de caixinhas com o nome <q>estados</q>), onde podemos colocar em cada uma delas um valor, com índices numerados a partir do 0 (como RJ, SP e CE), e ao acessar algo como <code>estados[2]</code> acessaremos o valor na <q>caixinha</q> 2 (no caso, CE), e podemos substituir esses valores também, isso no Python é o princípio de lista. Também temos os dicionários, onde podemos ter índices de nomes literais (como uma sequência de caixinhas com o nome <q>aluno</q> e índices como <q>nome</q>, <q>turma</q>, <q>nota</q> e <q>ativo</q>). Tanto em listas quanto em dicionários podemos ter valores de vários tipos numa mesma lista ou dicionário. Exemplos:</p>
 
 <pre>
 <code>
@@ -61,7 +61,7 @@ print(aluno["nome"]) # Exibe José
 
 <p>PS: No Python, qualquer variável é considerada um objeto, isso geralmente acontece em muitas linguagens orientadas a objetos, mas não em todas.</p>
 
-<p>Em uma classe, devemos delimitar, por organização, as partes que colocamos os atributos, que geralmente vem primeiro, e depois os métodos. Para criar uma classe usamos a palavra <code>class</code> e por organização, deve ter a primeira letra maiúscula, com PascalCase permitido (como <code>class MinhaClasse</code>, e a tabulação é importante também, algo assim:</p>
+<p>Em uma classe, devemos delimitar, por organização, as partes que colocamos os atributos, que geralmente vem primeiro, e depois os métodos. Para criar uma classe usamos a palavra <code>class</code> e por organização, deve ter a primeira letra maiúscula, com PascalCase permitido (como <code>class MinhaClasse</code>), e a tabulação é importante também, algo assim:</p>
 
 <pre>
 <code>
@@ -95,8 +95,6 @@ class Gafanhoto:
 
     def mensagem(self):
         return f"{self.nome} é Gafanhoto(a) e tem {self.idade} anos de idade."
-
-# Declaração de objetos:
 </code>
 </pre>
 

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8"/>
+        <link rel="icon" href="imagens/favicon.ico"/>
+        <title>Aprenda Python</title>
+        <link rel="stylesheet" href="css/estilo.css"/>
+    </head>
+    <body>
+        <div>
+            <header>
+                <h1>Aprenda Python</h1>
+                <menu>
+                    <li><a href="index.html">Página Inicial</a></li>
+                    <li><a href="contato.html">Contato!</a></li>
+                    <li><a href="tudo-sobre-python-1.html">Tudo sobre Python Parte 1!</a></li>
+                    <li><a href="tudo-sobre-python-2.html">Tudo sobre Python Parte 2!</a></li>
+                    <li><a href="tudo-sobre-python-3.html">Tudo sobre Python Parte 3!</a></li>
+                    <li><a href="tudo-sobre-python-4.html">Tudo sobre Python Parte 4!</a></li>
+                    <li><a href="tudo-sobre-python-5.html">Tudo sobre Python Parte 5!</a></li>
+                    <li><a href="tudo-sobre-python-6.html">Tudo sobre Python Parte 6!</a></li>
+                    <li><a href="tudo-sobre-python-7.html">Tudo sobre Python Parte 7!</a></li>
+                    <li><a href="tudo-sobre-python-8.html">Tudo sobre Python Parte 8!</a></li>
+                </menu>
+            </header>
+
+<h2>Introdução à Programação Funcional - Parte 1</h2>
+
+<h3>O Que é Programação Funcional?</h3>
+
+<p>Programação funcional é um paradigma de programação que constrói software por meio da avaliação e composições de funções matemáticas, priorizando dados imutáveis e evitando estados compartilhados ou efeitos colaterais.</p>
+
+<p>Em vez de focar em como alterar o estado de um programa passo a passo (como na programação interativa), ela enfatiza o que deve ser calculado de forma declarativa.</p>
+
+<p>Esses são os conceitos principais:</p>
+
+<ul>
+    <li><b>Funções puras:</b> Sempre retornam o mesmo resultado para as mesmas entradas, e não alteram variáveis externas nem causam efeitos colaterais.</li>
+    <li><b>Imutabilidade:</b> Os dados originais não são modificados, em vez disso, criam novas estruturas a partir das existentes.</li>
+    <li><b>Ausência de Efeitos Colaterais:</b> Interações com o mundo externo (como ler ou gravar arquivos) são isoladas ou evitadas.</li>
+    <li><b>Funções de Alta Ordem e Composição:</b> Funções podem receber outras funções como argumentos, retornar funções e ser combinadas para formar operações maiores.</li>
+    <li><b>Recursividade:</b> Em vez de laços que modificam contadores, costuma usar chamadas recursivas para percorrer dados e repetir tarefas (a função chama ela mesma, no caso).</li>
+</ul>
+
+<p>Na programação funcional, funções são cidadãs de primeira classe, pois podem ser guardadas em variáveis, retornadas por outras funções ou passadas como argumento. Lambdas são usadas em operações curtas e pontuais, evitando criar funções nomeadas só para um uso rápido.</p>
+
+<h3>Funções Anônimas (Lambdas)</h3>
+
+<p>As funções lambdas são funções anônimas (sem nome) escritas em uma única linha com a sintaxe <code>lambda argumentos: expressao</code>. Elas avaliam e retornam automaticamente o resultado da expressão sem precisar da palavra <code>return</code>. Veja um exemplo simples:</p>
+
+<pre>
+<code>
+mensagem = lambda: print("Introdução às Lambdas em Python!")
+
+mensagem() # Usando a variável que recebeu a lambda como uma função
+
+quadrado = lambda q: q * q # Ele tem parâmetro e retorno, mas não precisa do "return"
+
+print(quadrado(5)) # Usando a variável também como função, mas retornando um valor
+</code>
+</pre>
+
+<p>Elas são usadas quando você precisa passar uma função simples e pontual para outra função (como <code>map</code>, <code>filter</code> ou <code>sorted</code>) sem criar uma função separada com def, como podem ver:</p>
+
+<pre>
+<code>
+dobrar = lambda n: n * 2
+print(dobrar(5))
+
+produtos = (("Teclado", 150), ("Mouse", 80), ("Monitor", 900))
+ordenados = sorted(produtos, key = lambda i: i[1])
+
+print(ordenados) # Mostra as tuplas internas ordenadas pelo preço em ordem crescente
+</code>
+</pre>
+
+<p>No entanto, ela tem algumas regras essenciais:</p>
+
+<ul>
+    <li><b>Apenas uma Expressão:</b> Não suportam múltiplas instruções, <code>return</code> explícito nem blocos como <code>try</code>/<code>except</code> ou <code>for</code>.</li>
+    <li><b>Quando Evitar:</b> Se a lógica exigir mais de uma etapa ou for usada em vários lugares, prefira <code>def</code> para manter o código mais claro.</li>
+</ul>
+
+<p>O cálculo lambda (álgebra lambda) é um modelo matemático criado por Alonzo Church para definir funções, aplicação de funções e substituição de variáveis sem depender de estados mutáveis ou nomes de funções. Em Python, ele não existe como sistema formal completo, mas inspirou as funções anônimas <code>lambda</code> e a ideia de tratar funções como valores de primeira classe. Veja como usar:</p>
+
+<pre>
+<code>
+identidade = lambda n: n
+aplicar = lambda f, n: f(n)
+
+print(aplicar(identidade, 42))
+</code>
+</pre>
+
+<p>No cálculo lambda clássico, até booleanos e condicionais podem ser escritos com funções anônimas de um argumento, sem if e else nativo nem valores booleanos prontos, por exemplo:</p>
+
+<pre>
+<code>
+# Verdadeiro escolhe o 1º argumento, falso escolhe o 2º
+verdadeiro = lambda a: lambda b: a
+falso = lambda a: lambda b: b
+
+# Condicional, aplica o booleano aos dois ramos
+se = lambda cond: lambda ramoVerd: lambda ramoFals: cond(ramoVerd)(ramoFals)
+
+# Operador lógico não (inverte os ramos)
+nao = lambda cond: cond(falso)(verdadeiro)
+
+# Exemplo de uso com valores normais:
+resultado = se(nao(falso))(lambda: "Passou!")(lambda: "Bloqueado") # Retorna passou
+print(resultado())
+</code>
+</pre>
+
+<h3>Funções Puras e Imutabilidade</h3>
+
+<p>Funções puras e imutabilidade são a base da programação funcional em Python para manter o estado previsível e evitar bugs difíceis de rastear.</p>
+
+<p>Uma função é pura quando segue duas regras:</p>
+
+<ul>
+    <li><b>Determinismo:</b> Para os mesmos argumentos, sempre retorna o mesmo resultado.</li>
+    <li><b>Sem Efeitos Colaterais:</b> Não altera variáveis globais/externas, não modifica argumentos mutáveis recebidos e não faz I/O oculto (entrada e saída oculta, como gravar arquivo ou alterar estado global).</li>
+</ul>
+
+<p>Veja um exemplo de uso:</p>
+
+<pre>
+<code>
+# Função pura:
+def calcularTotal(preco, quantidade):
+    return preco * quantidade
+
+# Função impura (depende e altera estado externo)
+taxa = 0.1
+def aplicarTaxa(valor):
+    global taxa
+    taxa += 0.01
+    return valor * (1 + taxa)
+
+def main():
+    print(calcularTotal(10.99, 2))
+    print(calcularTotal(10.99, 2))
+    print(aplicarTaxa(10.99))
+    print(aplicarTaxa(10.99))
+    print(calcularTotal(aplicarTaxa(10.99), 2))
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<p>Já a imutabilidade significa não alterar dados depois de criados ao invés de modificar uma lista ou dicionário no lugar, você gera uma nova estrutura ou usa tipos imutáveis (<code>tuple</code>, <code>frozenset</code>, <code>namedtuple</code> ou <code>@dataclass(frozen = True)</code>.</p>
+
+<p>Veja um exemplo disso em Python:</p>
+
+<pre>
+<code>
+# Evite mutar no lugar: itens.append(novo)
+# Prefira gerar uma nova estrutura (tupla):
+def adicionarTag(tags, novaTag):
+    return (*tags, novaTag)
+
+def main():
+    tagsIniciais = ("python", "funcional")
+    novasTags = adicionarTag(tagsIniciais, "imutabilidade")
+
+    dados = tuple(map(lambda t: t, novasTags)) # Equivalente a um for
+
+    print(dados)
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<p>Juntas, funções puras e imutabilidade tornam o código mais fácil de testar, depurar e paralelizar, pois o comportamento de cada passo não depende de alterações escondidas em outro lugar.</p>
+
+<h3>Funções de Alta Ordem</h3>
+
+<p>Funções de alta ordem são funções que recebem outras funções como argumento ou retornam uma função. Em <code>map</code>, <code>filter</code> e <code>reduce</code>, você passa uma função de transformação, critério ou acumulação para processar coleções sem escrever laços mutáveis.</p>
+
+<p>A função <code>map</code> transforma cada item. Aplica uma função a cada elemento de um iterável e retorna um iterador com os resultados, como pode ver:</p>
+
+<pre>
+<code>
+numeros = (1, 2, 3, 4)
+quadrados = tuple(map(lambda n: n ** 2, numeros))
+
+print(quadrados)
+</code>
+</pre>
+
+<p>A função <code>filter</code> seleciona itens por condição. Mantém apenas os elementos para os quais a função retorna verdadeiro, como podem ver:</p>
+
+<pre>
+<code>
+numeros = (1, 2, 3, 4, 5, 6)
+pares = tuple(filter(lambda n: n % 2 == 0, numeros))
+
+print(pares)
+</code>
+</pre>
+
+<p>A função <code>reduce</code> condensa em um único valor. Importada de <code>functools</code>, combina os itens da esquerda para a direita usando um acumulador (<code>ac</code>) e o item atual (<code>n</code>), com valor inicial opcional. Veja a seguir:</p>
+
+<pre>
+<code>
+from functools import reduce
+
+numeros = (1, 2, 3, 4)
+soma = reduce(lambda ac, n: ac + n, numeros, 0)
+
+print(soma)
+</code>
+</pre>
+
+<p>Quando usar cada uma:</p>
+
+<ul>
+    <li><code>map</code>: Converter ou alterar todos os elementos de uma coleção.</li>
+    <li><code>filter</code>: Recortar um subconjunto com base em um predicado.</li>
+    <li><code>reduce</code>: Agregar uma coleção em um único resultado (quando <code>sum</code>, <code>min</code>, <code>max</code> ou comprehensions não expressam bem a regra).</li>
+</ul>
+
+<h3>List Comprehensions e Expressões Geradoras</h3>
+
+<p>List comprehensions e expressões geradoras são formas concisas e funcionais em Python de transformar e filtrar iteráveis em uma única expressão, combinando mapeamento e filtragem sem depender de laços manuais com estado mutável. A diferença central está na avaliação: Listas são criadas imediatamente na memória, geradores calculam sob demanda.</p>
+
+<p>As list comprehensions usam colchetes e constroem a lista completa de uma vez. São ideais quando precisa reutilizar o resultado várias vezes, indexar ou trabalhar com coleções de tamanho moderado. Veja um exemplo:</p>
+
+<pre>
+<code>
+precos = (100, 250, 80, 400)
+
+# Filtra valores a partir de 150 e aplica 10% de desconto
+comDesconto = [p * 0.9 for p in precos if p >= 150]
+
+print(comDesconto)
+</code>
+</pre>
+
+<p>Já as expressões geradoras usam parênteses (ou ficam soltas dentro de funções como <code>sum</code>, <code>any</code>, <code>all</code> ou <code>tuple</code>) e produzem um item por vez conforme iterado. Economizam memória em grandes volumes de dados ou quando você pode interromper cedo. Veja como usar:</p>
+
+<pre>
+<code>
+precos = (100, 250, 80, 400)
+
+# Calcula a soma sem alocar uma lista intermediária
+total = sum(p * 0.9 for p in precos if p >= 150)
+
+print(total)
+</code>
+</pre>
+
+<p>Quando usar cada uma:</p>
+
+<ul>
+    <li><b>List Comprehension:</b> Quando precisa da lista pronta agora, vai percorrê-la múltiplas vezes ou o conjunto de dados é pequeno ou médio.</li>
+    <li><b>Expressão geradora:</b> Quando alimenta diretamente uma função de consumo único (<code>sum</code>, <code>max</code>, <code>next</code>, <code>set</code>, <code>tuple</code>) ou processa fluxos grandes com foco em baixo consumo de memória.</li>
+</ul>
+
+<h3>Closures e Fábricas de Funções</h3>
+
+<p>Closures e fábricas de funções permitem criar funções configuradas sob medida sem precisar de classes ou estado global mutável. Uma fábrica de funções é uma função que cria e retorna outra função. A closure é o mecanismo que faz a função interna <q>lembrar</q> variáveis do escopo externo mesmo depois que a função externa já terminou de executar.</p>
+
+<p>No exemplo abaixo, quando <code>criarTaxa</code> termina, seu escopo local normalmente desapareceria, mas <code>aplicar</code> mantém a referência a <code>aliquota</code> e <code>moeda</code> (uma closure). Veja abaixo:</p>
+
+<pre>
+<code>
+def criarFormatadorComTaxa(aliquota, moeda = "R$"):
+    def aplicar(valor):
+        total = valor * (1 + aliquota)
+        return f"{moeda} {total:.2f}"
+    return aplicar
+
+def main():
+    # Essas variáveis guardam uma função:
+    formatICMS = criarFormatadorComTaxa(0.18, "R$")
+    formatISS = criarFormatadorComTaxa(0.05, "R$")
+    
+    print(formatICMS(100))
+    print(formatISS(100))
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<p>No entanto, temos cuidados importantes em Python:</p>
+
+<ul>
+    <li><b>Variáveis Capturadas por Referência, Não por Valor:</b> Se a variável do escopo externo for reatribuída em um laço, todas as closures criadas no laço podem acabar enxergando o mesmo valor final (a menos que você capture o valor no momento da definição, por exemplo, com argumento padrão).</li>
+    <li><b>Evite Mutar Variáveis Externas com</b> <code>nonlocal</code><b>:</b> Em programação funcional, prefira capturar valores imutáveis em vez de alterar variáveis do escopo pai dentro da função interna.</li>
+</ul>
+
+<h3>Composição de Funções e functools.partial</h3>
+
+<p>Composição de funções e <code>functools.partial</code> ajudam a construir transformações maiores a partir de funções pequenas e reutilizáveis, mantendo o fluxo de dados claro e funcional.</p>
+
+<p>Compor funções significa encadear operações de modo que a saída de uma função alimente a entrada da próxima. Em vez de aninhar chamadas difíceis de ler ou escrever passos mutáveis, você junta funções pequenas em um único pipeline. Veja abaixo um exemplo:</p>
+
+<pre>
+<code>
+def limpar(texto):
+    return texto.strip().lower()
+
+def deixarSlug(texto):
+    return texto.replace(" ", "-")
+
+def formatarSlug(texto):
+    return deixarSlug(limpar(texto)) # Funções uma dentro da outra sendo invocadas
+
+def main():
+    print(formatarSlug("   Programando de Forma Funcional em Python     "))
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<p>Já sobre o <code>partial</code>, ele recebe uma função existente e fixa antecipadamente alguns de seus argumentos (posicionais ou nomeados), retornando uma nova função que espera apenas os argumentos restantes. Isso evita repetir configurações constantes toda vez que você chama a função. Veja abaixo como usar:</p>
+
+<pre>
+<code>
+from functools import partial
+
+def aplicarDesconto(percentual, valor):
+    return valor * (1 - percentual)
+
+def main():
+    # Essas variáveis recebem uma função:
+    descontoVip = partial(aplicarDesconto, 0.20) # Partial recebe a função como argumento, sem parênteses, e seus parâmetros são passados em seguida nela
+    descontoBlack = partial(aplicarDesconto, 0.35)
+
+    print(descontoVip(150))
+    print(descontoBlack(150))
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<h3>Recursão</h3>
+
+<p>Recursão na programação funcional ocorre quando uma função chama a si mesma para resolver um problema dividindo-o em partes menores, até chegar a um caso base que encerra as chamadas. Em vez de usar variáveis acumuladoras que mudam a cada passo de um laço, você passa o novo estado como argumento na próxima chamada.</p>
+
+<p>Veja um exemplo:</p>
+
+<pre>
+<code>
+def somarTupla(numeros):
+    # Caso base: Evita chamadas infinitas.
+    if not numeros:
+        return 0
+
+    # Passo recursivo, a função chama ela mesmo, combinando o primeiro item com o resultado do restante
+    return numeros[0] + somarTupla(numeros[1:])
+
+def main():
+    print(somarTupla((10, 20, 30)))
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<p>Cuidados importantes em Python:</p>
+
+<ul>
+    <li><b>Caso Base Obrigatório:</b> Sem ele (ou se os argumentos não se aproximarem dele), ocorre um erro.</li>
+    <li><b>Limite de Profundidade e sem Tail-Call Elimination:</b> Python impõe um limite padrão de profundidade de recursão (geralmente 1000) e não otimiza chamadas recursivas na causa. Para sequências longas, expressões geradoras, como <code>sum</code> ou <code>reduce</code> ou iteração costumam ser mais seguras e eficientes. A recursão brilha em estruturas naturalmente aninhadas (como árvores ou JSON).</li>
+</ul>
+
+<ul>
+    <li><a href="programacao-funcional-2.html">Continuação da Matéria!</a></li>
+</ul>
+
+        </div>
+    </body>
+</html>

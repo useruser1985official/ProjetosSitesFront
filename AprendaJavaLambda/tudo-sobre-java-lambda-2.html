@@ -22,13 +22,13 @@
 
 <h3>Stream</h3>
 
-<p>Stream é uma sequência de elementos, nesta há funções para operações em massa, promovendo assim, fácil manipulação dos elementos. O objetivo dela é reduzir a manutenção do código e simplificar diversas tarefas quando trabalhamos com dados numa lista. Trabalhar com stream é muito semelhante à trabalhar com interação usando uma coleção de objetos.</p>
+<p>Stream é uma sequência de elementos, nesta há funções para operações em massa, promovendo assim, fácil manipulação dos elementos. O objetivo dela é reduzir a manutenção do código e simplificar diversas tarefas quando trabalhamos com dados numa lista. Trabalhar com stream é muito semelhante a trabalhar com interação usando uma coleção de objetos.</p>
 
 <p>O stream oferece uma série de métodos para propormos uma sequência de chamada que será utilizada para selecionar um grupo de itens fazendo com que dessa maneira que a implementação seja mais rápida, mais fáceis e e mais fácil de entendermos o que fazemos.</p>
 
 <p>Ela é projetada para fazermos processamento de dados, ela traz os métodos tradicionais para processamento de coleções, de forma parecida com trabalhar com SQL, pois utilizamos para procura ou agrupamentos, por exemplo.</p>
 
-<p>O stream não é uma estrutura de dados, não armazena elemtnos, tem utilização comjunta com as expressões Lambdas, não há acesso indexado, é facilmente convertido para matrizes e listas, tem suporte a lazy access, suportam Pppeline e Iteração Interna.</p>
+<p>O stream não é uma estrutura de dados, não armazena elemtnos, tem utilização conjunta com as expressões lambdas, não há acesso indexado, é facilmente convertido para matrizes e listas, tem suporte a lazy access (avaliação preguiçosa), suportam pipeline e iteração interna.</p>
 
 <h3>Stream na Prática</h3>
 
@@ -57,11 +57,11 @@ public class Stream {
 </code>
 </pre>
 
-<p>Agora subtitua o for it por essa Expressão Lambda:</p>
+<p>Agora subtitua o for it por essa expressão lambda:</p>
 
 <pre>
 <code>
-lista1.forEach(x -> System.out.println(x));
+lista1.forEach(x -&gt; System.out.println(x));
 </code>
 </pre>
 
@@ -96,7 +96,7 @@ public class Stream {
         
         // Após o Java 8, com Lambda:
         
-        // lista1.forEach(x -> System.out.println(x));
+        // lista1.forEach(x -&gt; System.out.println(x));
         
         lista1.forEach(System.out::println);
     }
@@ -131,7 +131,7 @@ public static void main(String[] args) {
 
     System.out.println("Estados que começam com \"S\":");
 
-    filtro(lista1, (s) -> s.startsWith("S"));
+    filtro(lista1, (s) -&gt; s.startsWith("S"));
 }
 </code>
 </pre>
@@ -145,11 +145,11 @@ public static void main(String[] args) {
 
     System.out.println("Estados que começam com \"S\":");
 
-    filtro(lista1, (s) -> s.startsWith("S"));
+    filtro(lista1, (s) -&gt; s.startsWith("S"));
 
     System.out.println("Estados que terminam com \"E\":");
 
-    filtro(lista1, (s) -> s.endsWith("E"));
+    filtro(lista1, (s) -&gt; s.endsWith("E"));
 }
 </code>
 </pre>
@@ -158,7 +158,7 @@ public static void main(String[] args) {
 
 <pre>
 <code>
-filtro(lista1, (s) -> s.length() > 10);
+filtro(lista1, (s) -&gt; s.length() &gt; 10);
 </code>
 </pre>
 
@@ -184,21 +184,69 @@ public class InterfaceFuncional {
         
         System.out.println("Estados que começam com \"S\":");
         
-        filtro(lista1, (s) -> s.startsWith("S"));
+        filtro(lista1, (s) -&gt; s.startsWith("S"));
         
         System.out.println("Estados que terminam com \"E\":");
         
-        filtro(lista1, (s) -> s.endsWith("E"));
+        filtro(lista1, (s) -&gt; s.endsWith("E"));
         
         System.out.println("Todos os estados:");
         
-        filtro(lista1, (s) -> true);
+        filtro(lista1, (s) -&gt; true);
         
         System.out.println("Nenhum estado:");
         
-        filtro(lista1, (s) -> false);
+        filtro(lista1, (s) -&gt; false);
     }
 }
+</code>
+</pre>
+
+<h3>Funções de Alta Ordem</h3>
+
+<p>Funções de alta ordem são funções que recebem outras funções como argumento ou retornam uma função. Em <code>map</code>, <code>filter</code> e <code>reduce</code>, você passa uma função de transformação, critério ou acumulação para processar coleções sem escrever laços mutáveis.</p>
+
+<p>Veja um exemplo:</p>
+
+<pre>
+<code>
+List&lt;Integer&gt; numeros = Arrays.asList(1, 2, 3, 4, 5); // Importe java.util.Arrays e java.util.List
+
+List&lt;Integer&gt; pares = numeros.stream().filter((n) -&gt; n % 2 == 0).collect(Collectors.toList()); // importe java.util.stream.Collectors
+List&lt;Integer&gt; dobro = numeros.stream().map((n) -&gt; n * 2).collect(Collectors.toList());
+int soma = numeros.stream().reduce(0, (a, n) -&gt; a + n); // Ou: numeros.stream().mapToInt(Integer::intValue).sum()
+
+System.out.println(pares);
+System.out.println(dobro);
+System.out.println(soma);
+</code>
+</pre>
+
+<p>Esse é o significado das funções de alta ordem (que recebem outras funções como argumento):</p>
+
+<ul>
+    <li><code>map</code>: Transforma cada item, aplica uma função a cada elemento de um iterável e retorna um iterador com os resultados</li>
+    <li><code>filter</code>: Seleciona itens por condição. Mantém apenas os elementos que a função retorna verdadeiro.</li>
+    <li><code>reduce</code>: Condensa tudo em um único valor.</li>
+</ul>
+
+<p>Chamando as funções todas juntas:</p>
+
+<pre>
+<code>
+List&lt;Integer&gt; numeros = Arrays.asList(1, 2, 3, 4, 5);
+
+int somaParesDobrados = numeros.stream().filter((n) -&gt; n % 2 == 0).map((n) -&gt; n * 2).reduce(0, (a, n) -&gt; a + n);
+
+System.out.println(somaParesDobrados); // Retorna 12
+System.out.println(numeros); // Inalterado
+
+Runnable linha = () -&gt; System.out.println("----------------------"); // Apenas risca uma linha, sem retornar nada
+
+linha.run(); // Chamando lambda
+
+// Podemos correr o array usando um forEach:
+numeros.forEach((n) -&gt; System.out.println(n));
 </code>
 </pre>
 
@@ -243,7 +291,7 @@ for(String str: itens) {
 
 <pre>
 <code>
-itens.forEach((str) -> System.out.println(str));
+itens.forEach((str) -&gt; System.out.println(str));
 </code>
 </pre>
 
@@ -273,19 +321,19 @@ public class IteracaoInterna {
         
         System.out.println("Estados que começam com \"S\":");
         
-        filtro(lista1, (s) -> s.startsWith("S"));
+        filtro(lista1, (s) -&gt; s.startsWith("S"));
         
         System.out.println("Estados que terminam com \"E\":");
         
-        filtro(lista1, (s) -> s.endsWith("E"));
+        filtro(lista1, (s) -&gt; s.endsWith("E"));
         
         System.out.println("Todos os estados:");
         
-        filtro(lista1, (s) -> true);
+        filtro(lista1, (s) -&gt; true);
         
         System.out.println("Nenhum estado:");
         
-        filtro(lista1, (s) -> false);
+        filtro(lista1, (s) -&gt; false);
     }
 }
 </code>
@@ -298,7 +346,7 @@ public class IteracaoInterna {
 <pre>
 <code>
 public static void filtro(List&lt;String&gt; lista, Predicate&lt;String&gt; cond) {
-    lista.stream().filter((str) -> cond.test(str)).forEach((str) -> System.out.println(str));
+    lista.stream().filter((str) -&gt; cond.test(str)).forEach((str) -&gt; System.out.println(str));
 }
 </code>
 </pre>
@@ -371,7 +419,7 @@ public static void main(String args[]) {
 <pre>
 <code>
 public static void main(String args[]) {
-    Bicho gato = () -> System.out.println("Miau!");
+    Bicho gato = () -&gt; System.out.println("Miau!");
 
     gato.emitirSom();
 }
@@ -380,7 +428,7 @@ public static void main(String args[]) {
 
 <ul>
     <li><a href="tudo-sobre-java-lambda-1.html">Parte Anterior da Matéria!</a></li>
-    <!--<li><a href="tudo-sobre-javalambda-3.html">Continuação da Matéria!</a></li>-->
+    <!--<li><a href="tudo-sobre-javalambda-3.html">Continuação da Matéria!</a></li>--&gt;
 </ul>
         </div>
     </body>

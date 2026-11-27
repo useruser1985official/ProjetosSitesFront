@@ -22,7 +22,7 @@
 
 <h3>Expressão Lambdas</h3>
 
-<p>No Java 8 foi adicionado as expressões Lambda. As expressões Lambda são métodos anônimos, só que esses métodos não são executados em si próprios. Elas também são chamadas de métodos anônimos. Basicamente são funções sem nome. Dessa forma, facilmente implementar mensagens de alto nível de abstração, que podem receber ou enviar blocos de código que se comportam de forma parecida com funções de ordem superior, encontrada de forma recorrente no paradigma funcional (operação que recebe outra operação, um comportamento por parâmetro, assim podendo executar internamente esse comportamento).</p>
+<p>No Java 8 foi adicionado as expressões Lambda. As expressões Lambda são métodos anônimos, só que esses métodos não são executados em si próprios. Elas também são chamadas de métodos anônimos. Basicamente são funções sem nome. Dessa forma, facilmente implementar mensagens de alto nível de abstração, que podem receber ou enviar blocos de código que se comportam de forma parecida com funções de ordem superior, encontrada de forma recorrente no paradigma funcional (operação que recebe outra operação, um comportamento por parâmetro, assim podendo executar internamente esse comportamento). O paradigma funcional se baseia em funções puras (funções que sempre retornam os mesmos resultados para os mesmos argumentos e não causa efeitos colaterais fora do seu escopo).</p>
 
 <p>As expressões Lambda se fala muito do paradigma funcional, você pode entender o paradigma funcional como uma forma de programar onde existe um conjunto de funções que podem ser verificadas para obter determinado resultado. Isso é um conceito da matemática que foi aplicado na programação, porém, a programação funcional é um termo que representa coisas diferentes para pessoas diferentes. Podemos perceberela, mas explicar não é muito fácil.</p>
 
@@ -37,6 +37,8 @@
     <li><code>Predicate</code>: Função que recebe um único parâmetro e devolve um booleano.</li>
     <li><code>Consumer</code>: Função que recebe um único parâmetro e não retorna nada.</li>
 </ul>
+
+
 
 <h3>Expressão Lambdas na Prática</h3>
 
@@ -86,7 +88,7 @@ public class ExpressaoLambda {
         
         // Implementação com Lambda:
         
-        Runnable r2 = () -> System.out.println("Estudando a Expressão Lambda (Teste com Lambda)!");
+        Runnable r2 = () -&gt; System.out.println("Estudando a Expressão Lambda (Teste com Lambda)!");
     }
 }
 </code>
@@ -110,7 +112,7 @@ r2.run();
 Runnable r2; // Declaração da variável do objeto.
 
 r2 = () // Os parênteses indica uma lista de argumentos (vazia ou não).
--> // Seta que demarca que estamos trabalhando com Lambda
+-&gt; // Seta que demarca que estamos trabalhando com Lambda
 System.out.println("Estudando Lambda!"); // Tudo que vier aqui é a parte programada, no caso, que implementa o método run da interface.
 </code>
 </pre>
@@ -125,7 +127,7 @@ System.out.println("Estudando Lambda!"); // Tudo que vier aqui é a parte progra
 
 <pre>
 <code>
-() -> x + y;
+() -&gt; x + y;
 </code>
 </pre>
 
@@ -135,8 +137,8 @@ System.out.println("Estudando Lambda!"); // Tudo que vier aqui é a parte progra
 
 <pre>
 <code>
-(int x) -> x + 10;
-(int x, int y) -> x + y;
+(int x) -&gt; x + 10;
+(int x, int y) -&gt; x + y;
 </code>
 </pre>
 
@@ -144,7 +146,7 @@ System.out.println("Estudando Lambda!"); // Tudo que vier aqui é a parte progra
 
 <pre>
 <code>
-(int x, int y) -> {x + y};
+(int x, int y) -&gt; {x + y};
 </code>
 </pre>
 
@@ -185,7 +187,7 @@ public class InterfaceFuncional {
 <code>
 public static void main(String[] args) {
     Num n;
-    n = () -> { // Implementação da função getValue() criada
+    n = () -&gt; { // Implementação da função getValue() criada
         return 333.11;
     };
 
@@ -200,7 +202,7 @@ public static void main(String[] args) {
 <code>
 public static void main(String[] args) {
     Num n;
-    n = () -> 333.11; // Implementação da função getValue() criada, não precisa indicar return nesse caso
+    n = () -&gt; 333.11; // Implementação da função getValue() criada, não precisa indicar return nesse caso
 
     System.out.println(n.getValue());
 }
@@ -211,7 +213,7 @@ public static void main(String[] args) {
 
 <p>Dessa forma, conseguimos transformar um segmento de código em um objeto, já que quando executamos, o corpo da expressão ainda não foi executado, ele só é executado quando invocamos o método definido da interface.</p>
 
-<p>Lembrando que as expressões Lambda devem ter o conteúdo de um tipo compatível com o retorno, no mesmo retorno acima, se colocarmos uma string, dará erro. O mesmo vale para passar atributos por parâmetros (claro, podemos passar parâmetros de tipos diferente do retorno).</p>
+<p>Lembrando que as expressões Lambda devem ter o conteúdo de um tipo compatível com o retorno, no mesmo retorno acima, se colocarmos uma string, dará erro. O mesmo vale para passar atributos por parâmetros (claro, podemos passar parâmetros de tipos diferentes do retorno).</p>
 
 <h3>Expressões Lambda 2</h3>
 
@@ -228,8 +230,8 @@ public class ExpressoesLambda {
     }
             
     public static void main(String[] args) {
-        Num n1 = () -> 333.11;
-        Num n2 = () -> Math.random() * 100;
+        Num n1 = () -&gt; 333.11;
+        Num n2 = () -&gt; Math.random() * 100;
         
         System.out.println(n1.getValue());
         System.out.println(n2.getValue());
@@ -256,7 +258,7 @@ interface ValorNumeric {
 
 <pre>
 <code>
-ValorNumeric isPar = (int num) -> num % 2 == 0;
+ValorNumeric isPar = (int num) -&gt; num % 2 == 0;
 </code>
 </pre>
 
@@ -278,14 +280,14 @@ public class ExpressoesLambda {
     }
             
     public static void main(String[] args) {
-        Num n1 = () -> 333.11;
-        Num n2 = () -> Math.random() * 100;
+        Num n1 = () -&gt; 333.11;
+        Num n2 = () -&gt; Math.random() * 100;
         
         System.out.println(n1.getValue());
         System.out.println(n2.getValue());
         System.out.println(n2.getValue());
         
-        ValorNumeric isPar = (int num) -> num % 2 == 0;
+        ValorNumeric isPar = (int num) -&gt; num % 2 == 0;
         
         System.out.println(isPar.verif(89)); // Retorna false
         System.out.println(isPar.verif(90)); // Retorna true
@@ -311,7 +313,7 @@ interface Valores {
 
 <pre>
 <code>
-Valores isDiv = (x, y) -> x % y == 0;
+Valores isDiv = (x, y) -&gt; x % y == 0;
 </code>
 </pre>
 
@@ -349,19 +351,19 @@ public class ExpressoesLambda {
     }
             
     public static void main(String[] args) {
-        Num n1 = () -> 333.11;
-        Num n2 = () -> Math.random() * 100;
+        Num n1 = () -&gt; 333.11;
+        Num n2 = () -&gt; Math.random() * 100;
         
         System.out.println(n1.getValue());
         System.out.println(n2.getValue());
         System.out.println(n2.getValue());
         
-        ValorNumeric isPar = (int num) -> num % 2 == 0;
+        ValorNumeric isPar = (int num) -&gt; num % 2 == 0;
         
         System.out.println(isPar.verif(89)); // Retorna false
         System.out.println(isPar.verif(90)); // Retorna true
         
-        Valores isDiv = (x, y) -> x % y == 0;
+        Valores isDiv = (x, y) -&gt; x % y == 0;
         System.out.println(isDiv.divisao(10, 2)); // Retorna true
         System.out.println(isDiv.divisao(10, 3)); // Retorna false
     }
@@ -373,14 +375,40 @@ public class ExpressoesLambda {
 
 <pre>
 <code>
-Valores expressao = (int x, int y) -> {
+Valores expressao = (int x, int y) -&gt; {
     int w = x + y;
-    return w > 1000;
+    return w &gt; 1000;
 };
 
 System.out.println(expressao.divisao(2000, 2));
 </code>
 </pre>
+
+<h3>Recursão</h3>
+
+<p>Recursão em programação funcional é uma técnica em que uma função chama a si mesma para resolver um problema em etapas menores, até atingir uma condição de parada (caso base).</p>
+
+<p>Exemplo em Java:</p>
+
+<pre>
+<code>
+static int somarLista(List&lt;Integer&gt; numeros) {
+    if(numeros.isEmpty()) {
+        return 0; // Caso base.
+    }
+
+    return numeros.get(0) + somarLista(numeros.subList(1, numeros.size())); // Recursão.
+}
+
+public static void main(String[] args) {
+    List&lt;Integer&gt; numbers = Arrays.asList(1, 2, 3, 4, 5); // Importe java.util.List e java.util.Arrays
+
+    System.out.println(somarLista(numbers));
+}
+</code>
+</pre>
+
+<p>O método <code>subList()</code> cria uma vista da lista sem o primeiro elemento, preservando a lista original, mas no caso do Java, ele não preserva o princípio de imutabilidade da programação funcional.</p>
 
 <ul>
     <li><a href="tudo-sobre-java-lambda-2.html">Continuação da Matéria!</a></li>

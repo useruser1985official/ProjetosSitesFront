@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8"/>
+        <link rel="icon" href="imagens/favicon.ico"/>
+        <title>Aprenda Python</title>
+        <link rel="stylesheet" href="css/estilo.css"/>
+    </head>
+    <body>
+        <div>
+            <header>
+                <h1>Aprenda Python</h1>
+                <menu>
+                    <li><a href="index.html">Página Inicial</a></li>
+                    <li><a href="contato.html">Contato!</a></li>
+                    <li><a href="tudo-sobre-python-1.html">Tudo sobre Python Parte 1!</a></li>
+                    <li><a href="tudo-sobre-python-2.html">Tudo sobre Python Parte 2!</a></li>
+                    <li><a href="tudo-sobre-python-3.html">Tudo sobre Python Parte 3!</a></li>
+                    <li><a href="tudo-sobre-python-4.html">Tudo sobre Python Parte 4!</a></li>
+                    <li><a href="tudo-sobre-python-5.html">Tudo sobre Python Parte 5!</a></li>
+                    <li><a href="tudo-sobre-python-6.html">Tudo sobre Python Parte 6!</a></li>
+                    <li><a href="tudo-sobre-python-7.html">Tudo sobre Python Parte 7!</a></li>
+                    <li><a href="tudo-sobre-python-8.html">Tudo sobre Python Parte 8!</a></li>
+                </menu>
+            </header>
+
+<h2>Introdução à Programação Funcional - Parte 2</h2>
+
+<h3>Transparência Referencial</h3>
+
+<p>Uma expressão pode ser trocada pelo seu resultado sem alterar o programa. Exige funções puras e sem efeitos colaterais. Veja um exemplo:</p>
+
+<pre>
+<code>
+dobrar = lambda n: n * 2
+
+a = dobrar(3) + dobrar(3)
+b = 6 + 6
+
+# Mesmos resultados
+print(a)
+print(b)
+</code>
+</pre>
+
+<p>Mas ela pode ter suas falhas, por exemplo:</p>
+
+<pre>
+<code>
+cont = 0
+
+def incrementarEDobrar(n):
+    global cont
+    cont += 1 # Efeito colateral: Altera estado externo
+    return n * 2 + cont
+
+def main():
+    # Chamadas idênticas produzem resultados diferentes:
+    # Substituir pela mesma expressão não funciona porque o estado mudou entre chamadas:
+
+    a = incrementarEDobrar(3) + incrementarEDobrar(3)
+    b = 6 + 6
+
+    print(a)
+    print(b)
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<p>Corrigindo:</p>
+
+<pre>
+<code>
+def dobrarComIncremento(n, cont):
+    novoCont = cont + 1
+
+    return n * 2 + novoCont, novoCont
+
+def main():
+    # Sem estado global, cada chamada recebe e devolve o estado explicitamente
+    r1, c1 = dobrarComIncremento(3, 0) # 7, 1
+    r2, c2 = dobrarComIncremento(3, c1) # 8, 2
+    total = r1 + r2
+
+    print(total)
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<h3>Currying</h3>
+
+<p>Currying transforma uma função de vários argumentos em uma cadeia de funções de um único argumento (como <code>f(a, b, c)</code> vira <code>f(a) f(b) f(c)</code>. Em Python não é automático como em outras linguagens funcionais, mas dá pra fazer com funções aninhadas ou lambda. Veja um exemplo simples:</p>
+
+<pre>
+<code>
+somarCurried = lambda a: lambda b: a + b
+
+somar5 = somarCurried(5)
+
+print(somar5(3))
+print(somarCurried(5)(10))
+</code>
+</pre>
+
+<p>No currying, a função é convertida em uma cadeia de funções de um argumento, podendo receber um argumento por vez. Já o <code>functools.partial</code> apenas fixa argumentos antecipadamente em uma função existente, aceitando um ou vários argumentos de uma só vez. Veja um exemplo abaixo:</p>
+
+<pre>
+<code>
+from functools import partial
+
+def potencia(base, expoente):
+    return base ** expoente
+
+def main():
+    # Partial: Fixa base = 2, mas continua aceitando expoente normalmente:
+    aoQuadrado = partial(potencia, 2)
+
+    print(aoQuadrado(3))
+
+    # Currying: Encadeia funções de um argumento:
+    potenciaCurried = lambda base: lambda expoente: base ** expoente
+
+    print(potenciaCurried(2)(3))
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<h3>Avaliação Preguiçosa</h3>
+
+<p>Avaliação preguiçosa (ou lazy evalution) adia o cálculo de um valor até o momento em que ele é realmente necessário. Em Python, a avaliação padrão é estrita (eager), mas iteradores, geradores, expressões geradoras e <code>itertools</code> trazem avaliação preguiçosa para economizar memória e evitar trabalho desnecessário. Veja um exemplo:</p>
+
+<pre>
+<code>
+# Nada é calculado até a iteração ocorrer:
+paresGerador = (n * 2 for n in range(1_000_000))
+
+print(next(paresGerador)) # Calcula só o primeiro item
+print(next(paresGerador)) # Calcula só o segundo item
+</code>
+</pre>
+
+<h3>Pattern Matching</h3>
+
+<p>Pattern matching compara o formato e o valor de dados estruturados e extrai partes deles de forma declarativa, combinando bem com tuplas imutáveis e estilos funcionais. Veja um exemplo:</p>
+
+<pre>
+<code>
+def descreverEvento(evento):
+    match evento:
+        case ("click", x, y):
+            return f"Clique em ({x}, {y})."
+        case ("tecla", tecla) if len(tecla) == 1:
+            return f"Caractere \"{tecla}\"."
+        case _:
+            return "Evento desconhecido."
+
+def main():
+    print(descreverEvento(("click", 10, 25)))
+    print(descreverEvento(("tecla", "a")))
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<ul>
+    <li><a href="programacao-funcional-1.html">Parte Anterior da Matéria!</a></li>
+</ul>
+
+        </div>
+    </body>
+</html>

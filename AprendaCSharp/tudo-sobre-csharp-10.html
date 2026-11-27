@@ -28,6 +28,111 @@
             
 <h2>Tudo sobre C# Parte 10</h2>
 
+<h3>Mais Conceitos de Programação Funcional</h3>
+
+<p>Em C#, também podemos aplicar programação funcional com expressões lambda (=&gt;), delegados (<code>Func&lt;&gt;</code> e <code>Action&lt;&gt;</code>), coleções imutáveis/somente leitura e LINQ. Em programação funcional, uma função pura retorna o mesmo valor para a mesma entrada, sem efeito colateral.</p>
+
+<p>Em C#, uma expressão lambda de uma linha já retorna o valor implicitamente (sem precisar da palavra return). Veja um exemplo:</p>
+
+<pre>
+<code>
+Func&lt;int, int&gt; quadrado = (n) =&gt; n * n;
+
+Console.WriteLine(quadrado(4)); // 16
+Console.WriteLine(quadrado(4)); // 16
+</code>
+</pre>
+
+<p>Em C#, o equivalente direto no LINQ é <code>Where</code> (equivale ao filter), <code>Select</code> (equivale ao map) e <code>Aggregate</code> (equivale ao reduce). Veja como usar:</p>
+
+<pre>
+<code>
+// Coloque using: System.Collections.Generic;
+// E também: using System.Linq;
+
+List&lt;int&gt; numeros = new [] {1, 2, 3, 4, 5}.ToList();
+
+IEnumerable&lt;int&gt; pares = numeros.Where(n =&gt; n % 2 == 0); // Seleciona por condição, mantém apenas elementos que retornam true
+IEnumerable&lt;int&gt; dobro = numeros.Select(n =&gt; n * 2); // Transforma cada item
+int soma = numeros.Aggregate(0, (a, n) =&gt; a + n); // Condesa tudo em um único valor, pode ser também numeros.Sum()
+
+Console.WriteLine(string.Join(", ", pares)); // 2, 4
+Console.WriteLine(string.Join(", ", dobro)); // 2, 4, 6, 8, 10
+Console.WriteLine(soma); // 15
+</code>
+</pre>
+
+<p>Veja mais detalhadamentw o significado das funções de alta ordem (que recebem outras funções como argumento):</p>
+
+<ul>
+    <li><code>Select</code><b> (Equivalente ao map):</b> Transforma cada item, aplica uma função a cada elemento de um iterável e retorna um iterador com os resultados</li>
+    <li><code>Where</code><b> (Equivalente ao filter):</b> Seleciona itens por condição. Mantém apenas os elementos que a função retorna verdadeiro.</li>
+    <li><code>Aggregate</code><b> (Equivalente ao reduce):</b> Condensa tudo em um único valor.</li>
+</ul>
+
+<p>Uma função sem retorno (void em C#) pode ser representada com <code>Action</code>. Note que no LINQ de C#, Where e Select têm execução tardia (deferred execution, ou avaliação preguiçosa), eles só são avaliados quando você enumera ou materializa o resultado (por exemplo, com Sum, ToList ou foreach). Veja abaixo:</p>
+
+<pre>
+<code>
+List&lt;int&gt; numeros = new [] {1, 2, 3, 4, 5}.ToList();
+
+int somaParesDobrados = numeros.Where(n =&gt; n % 2 == 0).Select(n =&gt; n * 2).Aggregate(0, (a, n) =&gt; a + n);
+
+Console.WriteLine(somaParesDobrados); // 12
+Console.WriteLine(string.Join(", ", numeros)); // 12345
+
+Action linha = () =&gt; Console.WriteLine("----------------------");
+
+linha();
+
+// Podemos correr a lista usando um ForEach:
+numeros.ForEach((n) =&gt; Console.WriteLine(n));
+</code>
+</pre>
+
+<p>No C#, podemos encadear funções com <code>Func&lt;int, Func&lt;int, int&gt;&gt;</code> (currying). A lambda interna captura a via closure (encerramento):</p>
+
+<pre>
+<code>
+Func&lt;int, Func&lt;int, int&gt;&gt; multiplicar = (a) =&gt; (b) =&gt; a * b;
+
+Func&lt;int, int&gt; dobrar = multiplicar(2);
+
+Console.WriteLine(dobrar(5)); // 10
+Console.WriteLine(multiplicar(3)(4)); // 12
+
+Console.ReadKey();
+</code>
+</pre>
+
+<h3>Recursão</h3>
+
+<p>Recursão em programação funcional é uma técnica em que uma função chama a si mesma para resolver um problema em etapas menores, até atingir uma condição de parada (caso base).</p>
+
+<p>Exemplo em C#:</p>
+
+<pre>
+<code>
+static int somarLista(List&lt;int&gt; numeros) {
+    if(numeros.Count == 0) {
+        return 0; // Caso base
+    }
+
+    return numeros[0] + somarLista(numeros.GetRange(1, numeros.Count - 1));
+}
+
+static void Main(string[] args) {
+    List&lt;int&gt; numbers = new [] {1, 2, 3, 4, 5}.ToList();
+
+    Console.WriteLine(somarLista(numbers));
+
+    Console.ReadKey();
+}
+</code>
+</pre>
+
+<p>O método <code>GetRange()</code> cria uma nova lista sem o primeiro elemento, preservando a lista original, preservando o princípio de imutabilidade da programação funcional.</p>
+
 <h3>Criando um Browser</h3>
 
 <p>Crie um projeto Windows Form e coloque um componente Web Browser nele. Note que ele ocupa todo o formulário, para isso, clique na setinha e em Desencaixar do Contâiner Pai, ocupe quase todo o frame deixando um espacinho acima, e mude o Dock para Bottom. Mude o name dele para brPrinc.</p>

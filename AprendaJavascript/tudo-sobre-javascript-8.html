@@ -372,6 +372,102 @@ if(navigator.geolocation) {
 
 <p>Ao abrir essa página no navegador, se houver suporte será exibida uma caixa de diálogo questionando se você autoriza a divulgação de sua geolocalização. Esse procedimento garante que sua localização seja utilizada apenas quando previamente autorizado.</p>
 
+<h3>Mais sobre Programação Funcional</h3>
+
+<p>Em programação funcional, uma função pura retorna o mesmo valor para a mesma entrada, sem efeito colateral. Podemos usar lambdas (arrow functions) para isso (apesar de ser possível com <code>function</code> também). Veja um exemplo:</p>
+
+<pre>
+<code>
+const quadrado = (n) =&gt; n * n; // Retorna o quadrado, não precisa do return
+
+document.write(quadrado(4) + "&lt;br/&gt;");
+document.write(quadrado(4) + "&lt;br/&gt;");
+</code>
+</pre>
+
+<p>PS: Para preservar a imutabilidade, use const ao invés de var nas arrow functions.</p>
+
+<p>Veja um exemplo com imutabilidade:</p>
+
+<pre>
+<code>
+const numeros = [1, 2, 3, 4, 5];
+
+const pares = numeros.filter((n) =&gt; n % 2 == 0); // Seleciona por condição, mantém apenas elementos que retornam true
+const dobro = numeros.map((n) =&gt; n * 2); // Transforma cada item
+const soma = numeros.reduce((a, n) =&gt; a + n, 0); // Condensa tudo em um único valor
+
+document.write(pares + "&lt;br/&gt;");
+document.write(dobro + "&lt;br/&gt;");
+document.write(soma + "&lt;br/&gt;");
+</code>
+</pre>
+
+<p>Esse é o significado das funções de alta ordem (que recebem outras funções como argumento):</p>
+
+<ul>
+    <li><code>map</code>: Transforma cada item, aplica uma função a cada elemento de um iterável e retorna um iterador com os resultados</li>
+    <li><code>filter</code>: Seleciona itens por condição. Mantém apenas os elementos que a função retorna verdadeiro.</li>
+    <li><code>reduce</code>: Condensa tudo em um único valor.</li>
+</ul>
+
+<p>Chamando as funções todas juntas:</p>
+
+<pre>
+<code>
+const numeros = [1, 2, 3, 4, 5];
+
+const somaParesDobrados = numeros.filter((n) =&gt; n % 2 == 0).map((n) =&gt; n * 2).reduce((a, n) =&gt; a + n, 0);
+
+document.write(somaParesDobrados + "&lt;br/&gt;"); // Retorna 12
+document.write(numeros + "&lt;br/&gt;"); // Inalterado
+
+const linha = () =&gt; document.write("&lt;hr/&gt;"); // Apenas risca uma linha, sem retornar nada
+
+linha(); // Chamando arrow function
+
+// Podemos correr o array usando um forEach:
+numeros.forEach((n) =&gt; document.write(n + "&lt;br/&gt;"));
+</code>
+</pre>
+
+<p>Já o currying (encadeamento de funções de um argumento) via closure (encerramento), fazemos assim:</p>
+
+<pre>
+<code>
+const multiplicar = (a) =&gt; (b) =&gt; a * b;
+
+const dobrar = multiplicar(2);
+
+document.write(dobrar(5) + "&lt;br/&gt;");
+document.write(multiplicar(3)(4) + "&lt;br/&gt;");
+</code>
+</pre>
+
+<h3>Recursão</h3>
+
+<p>Recursão em programação funcional é uma técnica em que uma função chama a si mesma para resolver um problema em etapas menores, até atingir uma condição de parada (caso base).</p>
+
+<p>Exemplo em JavaScript:</p>
+
+<pre>
+<code>
+function somarArray(numeros) {
+    if(numeros.length === 0) {
+        return 0; // Caso base.
+    }
+
+    return numeros[0] + somarArray(numeros.slice(1)); // Recursão.
+}
+
+const numbers = [1, 2, 3, 4, 5];
+
+document.write(somarArray(numbers) + "&lt;br/&gt;"); // Soma
+</code>
+</pre>
+
+<p>O método <code>slice()</code> cria um novo array sem o primeiro elemento, preservando o array original, preservando o princípio de imutabilidade da programação funcional.</p>
+
 <ul>
     <li><a href="tudo-sobre-javascript-7.html">Parte Anterior da Matéria!</a></li>
     <!--<li><a href="tudo-sobre-javascript-9.html">Continuação da Matéria!</a></li>-->

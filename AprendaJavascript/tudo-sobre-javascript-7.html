@@ -259,7 +259,7 @@ function ligar() {
 
 <h3>Funções Anônimas e Lambdas</h3>
 
-<p>No Javascript, é possível criarmos expressões anônimas, usando essa sintaxe:</p>
+<p>No Javascript, é possível usarmos conceitos de programação funcional, como para criar expressões anônimas, usando essa sintaxe:</p>
 
 <pre>
 <code>
@@ -275,17 +275,19 @@ function() {
 
 <pre>
 <code>
-var mostraExpr = function() {
+const mostraExpr = function() {
     alert("Introdução à Expressão Lambda!");
 };
 </code>
 </pre>
 
-<p>PS: Podemos colocar as expressões numa só linha, mas atenção com o ponto e vírgula:</p>
+<p>PS: Use <code>const</code> ao invés de var ou let para manter a imutabilidade, pilar importante da programação funcional.</p>
+
+<p>Podemos colocar as expressões numa só linha, mas atenção com o ponto e vírgula:</p>
 
 <pre>
 <code>
-var mostraExpr = function() {alert("Introdução à Expressão Lambda!");};
+const mostraExpr = function() {alert("Introdução à Expressão Lambda!");};
 </code>
 </pre>
 
@@ -293,7 +295,7 @@ var mostraExpr = function() {alert("Introdução à Expressão Lambda!");};
 
 <pre>
 <code>
-var mostraExpr = function() {alert("Introdução à Expressão Lambda!");};
+const mostraExpr = function() {alert("Introdução à Expressão Lambda!");};
 
 mostraExpr();
 </code>
@@ -303,7 +305,7 @@ mostraExpr();
 
 <pre>
 <code>
-var cubo = function(c) {return c * c * c;};
+const cubo = function(c) {return c * c * c;};
 
 alert(cubo(5));
 </code>
@@ -313,7 +315,7 @@ alert(cubo(5));
 
 <pre>
 <code>
-var mostraExpr = () => {
+const mostraExpr = () => {
     alert("Introdução à Expressão Lambda!");
 };
 
@@ -325,7 +327,7 @@ mostraExpr();
 
 <pre>
 <code>
-var mostraExpr = () => alert("Introdução à Expressão Lambda!");
+const mostraExpr = () => alert("Introdução à Expressão Lambda!");
 
 mostraExpr();
 </code>
@@ -335,7 +337,7 @@ mostraExpr();
 
 <pre>
 <code>
-var cubo = (c) => c * c * c; // Não se indica return, nesse caso.
+const cubo = (c) => c * c * c; // Não se indica return, nesse caso.
 
 alert(cubo(5));
 </code>
@@ -345,7 +347,7 @@ alert(cubo(5));
 
 <pre>
 <code>
-var bebidas = ["Água", "Suco", "Refrigerante"];
+const bebidas = ["Água", "Suco", "Refrigerante"];
 
 // Teste sem lambda:
 for(let b of bebidas) {
