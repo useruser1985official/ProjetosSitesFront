@@ -503,7 +503,29 @@
 
 <p>Em Simulation, vamos usar o protocolo ICMPv6 para fazer o teste da cartinha. Em Edit Filter, vá na aba IPv6 e desmarque todas as opções, deixando apenas o ICMPv6.</p>
 
-<p>Em Realtime, podemos usar o ping, no primeiro computador, digite apenas ping 2001::0002 para <q>pingar</q> o segundo computador.</p>
+<p>Em Realtime, podemos usar o ping, no primeiro computador, digite apenas <code>ping 2001::0002</code> para <q>pingar</q> o segundo computador.</p>
+
+<h3>Configurando um Servidor DHCPv6</h3>
+
+<p>Coloque um servidor e dois computadores ligados por um switch. No servidor, coloque esses dados no IPv6 estático:</p>
+
+<ul>
+     <li><b>IPv6 Address:</b> <code>fd00:10:1::2/64</code>.</li>
+     <li><b>Link Local Address:</b> (Não Mexa).</li>
+     <li><b>Gateway Padrão:</b> <code>fd00:10:1::1</code>.</li>
+</ul>
+
+<p>Depois vá em Services e DHCPv6, e habilite o serviço, e depois clique em Create Pool, e coloque esses dados:</p>
+
+<ul>
+     <li><b>Pool Name:</b> (Coloque um nome sem espaços e acentuações).</li>
+     <li><b>DNS Server:</b> <code>fd00:10:1::1</code>.</li>
+     <li><b>Domain Name:</b> (Idem ao primeiro, não precisa ser o mesmo).</li>
+</ul>
+
+<p>E depois disso, com a pool selecionada, vá em Create e coloque em IPv6 <code>fd00:10:1::/64</code>.</p>
+
+<p>Para fazer o teste da cartinha, vá em Simulation, Edit Filter e em IPv6 deixe apenas o ICMPv6 marcado. Podemos dar ping no IPv6 também.</p>
 
 <ul>
     <li><a href="tudo-sobre-packettracer-3.html">Parte Anterior da Matéria!</a></li>

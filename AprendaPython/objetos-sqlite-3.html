@@ -91,8 +91,8 @@ def buscarPessoaPorNome() -&gt; bool:
 
             primeiro = cur.fetchone()
 
-            if not primeiro:
-                print("[AVISO] Nenhuma pessoa foi cadastrada até agora!")
+            if not primeiro:  
+                print(f"[AVISO] Nenhuma pessoa com o termo \"{termo}\" foi cadastrada até agora!")
 
                 return True
 
@@ -171,6 +171,88 @@ def excluirPessoa() -&gt; bool:
             return True
     except sqlite3.Error as erro:
         print(f"[ERRO] Falha ao excluir: {erro}!")
+
+        return False
+</code>
+</pre>
+
+<h3>Como Alterar Dados de um Cadastro</h3>
+
+<p>Agora só falta fazemos a atualização dos dados. Para isso, listaremos primeiro todos os registros, perguntar qual registro será atualizado, buscar os dados no banco, pedir novos dados para o registro, validar os novos dados e realizar a alteração do registro especificado.</p>
+
+<p>Vamos atualizar os registros de forma segura, caso nada seja passado, ele não dará erro e manterá os dados anterior. Para isso usaremos o comando SQL <code>update</code> em atualizarPessoa(), deixando o método assim:</p>
+
+<pre>
+<code>
+def atualizarPessoa() -&gt; bool:
+    print("=== ATUALIZAR DADOS CADASTRAIS ===")
+
+    listarPessoas()
+
+    entrCod = str(input("Informe o código da pessoa a ser alterada: ")).strip()
+
+    if not entrCod.isdigit():
+        print("[ERRO] Código inválido!")
+
+        return False
+
+    vCod = int(entrCod)
+
+    try:
+        with sqlite3.connect(NOME_BANCO) as db:
+            cur = db.cursor()
+
+            cur.execute("select nome, altura from pessoas where cod = ?", (vCod,))
+
+            pessoa = cur.fetchone()
+
+            if not pessoa:
+                print(f"[ERRO] Pessoa com código {vCod} não encontrada!")
+
+                return False
+
+            vNome, vAltura = pessoa
+
+            print("[ALERTA] Pressione [ENTER] sem digitar nada para manter o valor atual!")
+
+            nNome = str(input(f"Novo nome [{vNome}]: ")).strip()
+
+            if not nNome:
+                nNome = vNome
+
+            nAltura = str(input(f"Nova Altura [{vAltura:.2f}m]: ")).strip().replace(",", ".")
+
+            if not nAltura:
+                nAlturaF = float(vAltura)
+            else:
+                try:
+                    nAlturaF = float(nAltura)
+
+                    if nAlturaF &lt;= 0.20 or nAlturaF &gt; 3.00:
+                        print("[ERRO] Altura inválida!")
+
+                        return False
+                except ValueError:
+                    print(f"[ERRO] A altura deve ser um número real!")
+
+                    return False
+
+            conf = str(input("Tem certeza que deseja atualizar? [S/N]: ")).strip().upper()[0]
+
+            if conf != "S":
+                print("[AVISO] Atualização foi cancelada!")
+
+                return True
+
+            cur.execute("update pessoas set nome = ?, altura = ? where cod = ?", (nNome, nAlturaF, vCod))
+
+            print(f"Cadastro de {nNome} alterado com sucesso!")
+
+            return True
+    except sqlite3.Error as erro:
+        print(f"[ERRO] Falha no banco {erro}!")
+
+        return False
 </code>
 </pre>
 

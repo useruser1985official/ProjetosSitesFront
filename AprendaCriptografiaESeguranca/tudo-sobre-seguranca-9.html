@@ -189,6 +189,198 @@
     <li><b>Extinção Visual:</b> Nos próximos anos, os desafios interativos serão completamente substituídos por verificadores analíticos invisíveis.</li>
 </ul>
 
+<h3>Salt e Hash de Senhas: Como Funciona, Boas Práticas e Exemplo em Python</h3>
+
+<p>Para não haver senhas com os hashes iguais num banco de dados, caso tenha mais de um registro com a mesma senha, podemos usar um <q>salt</q> para inserir hashes diferentes, mesmo que mais de um usuário use a mesma senha.</p>
+
+<p>Vamos supor alguns cadastros assim:</p>
+
+<table>
+    <tr>
+        <th>Usuário</th>
+        <th>Hash</th>
+    </tr>
+    <tr>
+        <td>Ana</td>
+        <td><code>e7d80ffeefa212b7c5c55700e4f7193e</code></td>
+    </tr>
+    <tr>
+        <td>Bruno</td>
+        <td><code>1a1dc91c907325c69271ddf0c944bc72</code></td>
+    </tr>
+    <tr>
+        <td>Carlos</td>
+        <td><code>e7d80ffeefa212b7c5c55700e4f7193e</code></td>
+    </tr>
+</table>
+
+<p>O atacante usa tabelas rainbow pré-calculadas com eficiência máxima, quebrando as senhas repetidas simultaneamente.</p>
+
+<p>Na tabela acima, Ana e Carlos têm o mesmo hash, o que indicaria que eles têm a mesma senha. Para evitar esse problema, usamos o <q>salt</q>.</p>
+
+<p>O salt é um valor aleatório, não-secreto, adicionado a um dado (como uma senha) antes de enviá-lo a uma função de hashing. Por exemplo:</p>
+
+<pre>
+<code>
+hashUnico = funcaoHash(senhaOriginal || salt)
+</code>
+</pre>
+
+<p>O símbolo <code>||</code> representa a concatenação. O salt garante que a entrada final seja sempre única, mesmo que a senha original seja comum.</p>
+
+<p>Vamos supor, por exemplo, a senha <q>senha123</q>, que tem como hash sem salt, <code>e7d80ffeefa212b7c5c55700e4f7193e</code>:</p>
+
+<table>
+    <tr>
+        <th></th>
+        <th>Usuário 1</th>
+        <th>Usuário 2</th>
+    </tr>
+    <tr>
+        <td><b>Senha</b></td>
+        <td>senha123</td>
+        <td>senha123</td>
+    </tr>
+    <tr>
+        <td><b>Salt</b></td>
+        <td>x8K2</td>
+        <td>m4T9</td>
+    </tr>
+    <tr>
+        <td><b>Função de Hash</b></td>
+        <td><code>88202eaa482cd90c72ec324b52159508</code></td>
+        <td><code>9218daa2a5e68650de389d3c72929c20</code></td>
+    </tr>
+</table>
+
+<p>Pode ver que, mesmo que os dois usuários tenham a mesma senha, elas gerarão hashes diferentes devido ao chat, evitando o ataque de colisão. Veja outro exemplo:</p>
+
+<table>
+    <tr>
+        <th>Usuário</th>
+        <th>Salt</th>
+        <th>Hash</th>
+    </tr>
+    <tr>
+        <td>Ana</td>
+        <td>8f21</td>
+        <td><code>c6e9e437297eb0e0eca1768e44799345</code></td>
+    </tr>
+    <tr>
+        <td>Bruno</td>
+        <td>9a37</td>
+        <td><code>a2e5169311c66a76a55a0f95ede91a9a</code></td>
+    </tr>
+    <tr>
+        <td>Carlos</td>
+        <td>2b81</td>
+        <td><code>32b830927b9768f43ecf5d98796e288d</code></td>
+    </tr>
+</table>
+
+<p>A visibilidade do salt pelo atacante não anula a defesa. O atacante precisará calcular a força bruta separadamente para o salt específico de Ana e, de novo, para o salt de Carlos.</p>
+
+<p>Para que serve o salt?</p>
+
+<ul>
+    <li><b>Rainbow Tables (Tabelas Arco-Íris):</b> Torna impraticável o uso de tabelas genéricas de hashes pré-calculados. O atacante precisaria de uma tabela para cada salt existente.</li>
+    <li><b>Ataques de Dicionário:</b> Impede o reaproveitamento direto de cálculos entre usuários. O atacante não pode cruzar dados facilmente.</li>
+    <li><b>Comparação de Hashes:</b> Impede a identificação de usuários que utilizam senhas iguais dentro do mesmo banco de dados.</li>
+    <li><b>Ataques de Força Bruta:</b> Obriga o atacante a realizar o cálculo criptográfico individualmente para cada salt (embora não impeça a força bruta focada em um alvo único).</li>
+</ul>
+
+<p>Veja como o salt é gerado:</p>
+
+<img src="imagens/salt-gerado.png" alt="Salt Gerado"/>
+
+<p>Essas são as estratégias de armazenamento no banco:</p>
+
+<img src="imagens/estrategias-armazenamento.png" alt="Estratégias de Armazenamento"/>
+
+<p>Esse é o formato PHC, onde todos os parâmetros são colocados em uma única coluna numa tabela:</p>
+
+<img src="imagens/formato-phc.png" alt="Formato PHC"/>
+
+<p>O ciclo de vida do cadastro é esse:</p>
+
+<ul>
+    <li>Cadastro (novo usuário).</li>
+    <li>Usuário informa nova senha.</li>
+    <li>Sistema gera novo salt aleatório.</li>
+    <li>Calcula hashing.</li>
+    <li>Salva string unificada no banco de dados.</li>
+</ul>
+
+<p>Regra de Ouro: Um novo salt só é gerado no cadastro ou redefinição. Durante o login, o salt antigo é lido e reaproveitado.</p>
+
+<p>O ciclo de vida de autenticação é esse:</p>
+
+<ul>
+    <li>Login (usuário existente).</li>
+    <li>Sistema recupera a string do banco de dados.</li>
+    <li>Extrai o salt e os parâmetros salvos.</li>
+    <li>Aplica hashing usando os dados extraídos e os compara.</li>
+</ul>
+
+<p>O que não usar como salt (erros comuns):</p>
+
+<ul>
+    <li><b>Salt Fixo (Hardcodec):</b> Usar o mesmo valor para todos os usuários no código-fonte. Permite que o atacante crie uma única rainbow table para todo o sistema.</li>
+    <li><b>Dados do Próprio Usuário:</b> Usar e-mail, nome de usuário ou CPF. São previsíveis, públicos e não mudam se o usuário redefinir a senha.</li>
+    <li><b>Identificadores Sequenciais:</b> Usar o ID do registro no banco de dados (ex: 1, 2, 3). Facilita o pré-cálculo de hashes para os primeiros IDs.</li>
+    <li><b>Data e Hora (Timestamp):</b> Usar o momento exato do cadastro. Possui baixa entropia e pode ser deduzido pela data de criação da conta.</li>
+    <li><b>Geradores Comuns (PRNG):</b> Usar funções como random do Python ou rand() em C/PHP. Seus resultados são estatisticamente previsíveis.</li>
+</ul>
+
+<p>Regra de Ouro: O salt nunca deve ser previsível, reutilizável ou derivado de informações do usuário. Use sempre um CSPRNG.</p>
+
+<p>Veja um exemplo de geração de uso de salt em Python (instale o <code>argon2-cffi</code> via PIP):</p>
+
+<pre>
+<code>
+# Geração do hash:
+from argon2 import PasswordHasher
+
+ph = PasswordHasher()
+
+senha = str(input("Digite a senha a cadastrar: "))
+hashSenha = ph.hash(senha)
+
+print(f"\nString PHC gerada: {hashSenha}")
+
+# Cada vez que a função é executada, gera um hash diferente para a mesma senha:
+
+print("\n")
+print(ph.hash(senha))
+print(ph.hash(senha))
+print(ph.hash(senha))
+
+# Verificar a senha
+from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError
+
+ph = PasswordHasher()
+
+senhaInfo = str(input("Digite a senha para login: "))
+
+try:
+    ph.verify(hashSenha, senhaInfo)
+    print("Senha correta!")
+except VerifyMismatchError:
+    print("Senha incorreta!")
+</code>
+</pre>
+
+<p>Resumo do processo:</p>
+
+<ol>
+    <li>Senha do usuário.</li>
+    <li>Adição do salt (valor aleatório).</li>
+    <li>Concatenação (senha || salt).</li>
+    <li>Função de hashing (ex: bcrypt, Argon2).</li>
+    <li>Hash único e armazenado (mesmas senhas geram hashes diferentes devido ao salt único para cada usuário).</li>    
+</ol>
+
 <ul>
     <li><a href="tudo-sobre-seguranca-8.html">Parte Anterior da Matéria!</a></li>
     <!--<li><a href="tudo-sobre-seguranca-10.html">Continuação da Matéria!</a></li>-->
