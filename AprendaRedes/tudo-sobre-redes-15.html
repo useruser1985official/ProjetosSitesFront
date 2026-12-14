@@ -38,11 +38,11 @@
 <p>A história da internet discada até a fibra óptica, resumidamente é isso:</p>
 
 <ul>
-    <li><b>Anos 1970 e 1980 (Acopladores Acústicos):</b> A conexão com os computadores nessa época era feita ligando pra um provedor e colocando o próprio monofone do telefone fixo sobre uma base que ouvia e emitia sons (bipes e chiados) que eram traduzidos pra dados e vice-versa.</li>
-    <li><b>Anos 1990 (Internet Discada):</b> O computador usava um modem para ligar para um provedor pela linha telefônica. Era lenta (até cerca de 56 kbps) e deixava o telefone ocupado durante a conexão.</li>
-    <li><b>Final dos Anos 1990 e Anos 2000 (Chegada da DSL/ADSL):</b> A internet passou a usar frequências diferentes na linha telefônica, permitindo navegar e fazer ligações simultaneamente. Era muito mais rápida e podia ficar conectada continuamente.</li>
-    <li><b>Anos 2000 (Popularização da Banda Larga):</b> Serviços como Speedy e Velox se expandiram no Brasil. Em muitos planos, ainda era necessário contratar um provedor separado, além da operadora telefônica, com o tempo, essa contratação deixou de ser necessária.</li>
-    <li><b>Anos 2010 em Diante (Fibra Óptica):</b> A fibra começou a substituir gradualmente tecnologias antigas, oferecendo velocidades muito maiores e conexões mais estáveis.</li>
+    <li><b>Anos 1970 e 1980 (Acopladores Acústicos):</b> A conexão com os computadores nessa época era feita ligando pra um provedor e colocando o próprio monofone do telefone fixo sobre uma base que ouvia e emitia sons (bipes e chiados) que eram traduzidos pra dados e vice-versa, foi daí que veio o termo modem (modular e demodular sinais). Era bem lenta (cerca de 300 bps).</li>
+    <li><b>Anos 1990 (Internet Discada):</b> O computador usava um modem dedicado para ligar para um provedor pela linha telefônica. Era lenta (até cerca de 56 Kbps) e deixava o telefone ocupado durante a conexão.</li>
+    <li><b>Final dos Anos 1990 e Anos 2000 (Chegada da DSL/ADSL):</b> A internet passou a usar frequências diferentes na linha telefônica, permitindo navegar e fazer ligações simultaneamente. Era muito mais rápida (a partir de 256 Kbps até cerca de 10 Mbps) e podia ficar conectada continuamente.</li>
+    <li><b>Anos 2000 (Popularização da Banda Larga):</b> Serviços como Speedy e Velox se expandiram no Brasil. Em muitos planos, ainda era necessário contratar um provedor separado (PPPoE), além da operadora telefônica, com o tempo, essa contratação deixou de ser necessária.</li>
+    <li><b>Anos 2010 em Diante (Fibra Óptica):</b> A fibra começou a substituir gradualmente tecnologias antigas, oferecendo velocidades muito maiores (geralmente a partir de 100 Mbps, podendo chegar a 1 Gbps ou até mais) e conexões mais estáveis.</li>
 </ul>
 
 <p>A grande evolução: Saímos de uma internet que precisava ligar para se conectar, ocupando o telefone, para uma conexão permanente, rápida e, atualmente, muito mais veloz com a fibra óptica.</p>
@@ -59,7 +59,13 @@
 
 <img src="imagens/modem-dialup.jpg" alt="Modem Dial-Up"/>
 
-<p>A de um modem DSL:</p>
+<p>Ouça também o som típico do início da conexão da internet discada:</p>
+
+<audio src="media/internet-discada.mp3" controls>
+    <p>Desculpe, mas não é possível reproduzir o áudio!</p>
+</audio>
+
+<p>Veja a imagem de um modem DSL:</p>
 
 <img src="imagens/modem-dsl.jpg" alt="Modem DSL"/>
 
@@ -99,7 +105,7 @@
 
 <p>As vantagens do /64 é que ele é recomendado pela IETF, facilita SLAAC (que permite configurar um endereço IPv6 sem precisar de um servidor DHCPv6) e dispensa NAT em redes globais.</p>
 
-<p>PS: A interface ID é gerado automaticamente, muitas vezes a partir do endereço MAC da interface, ou pode ser configurado manualmente.</p>
+<p>PS: A interface ID é gerada automaticamente, muitas vezes a partir do endereço MAC da interface, ou pode ser configurado manualmente.</p>
 
 <p>Esse é o comparativo dos escopos IPv6:</p>
 
@@ -134,7 +140,7 @@
 
 <p>Uma rede IPv6 pode ser dividida em múltiplas sub-redes para organizar setores, departamentos ou ambientes. Cada sub-rede possui seu próprio prefixo, e o padrão mais utilizado é o <code>/64</code>, garantindo estrutura escalável e endereçamento abundante. Exemplo: A rede <code>2001:db8:1234::/48</code> pode ser subdividida em diversas redes /64.</p>
 
-<p>Um endereço IPv6 é composto por três partes distintas. Veja o exemplo abaixo com 2001:0db8:1234:0002:0000:0000:0000:0001/64:</p>
+<p>Um endereço IPv6 é composto por três partes distintas. Veja o exemplo abaixo com <code>2001:0db8:1234:0002:0000:0000:0000:0001/64</code>:</p>
 
 <ul>
     <li><b>Global Routing Prefix (</b><code>2001:0db8:1234</code><b>):</b> Identifica a organização ou provedor.</li>

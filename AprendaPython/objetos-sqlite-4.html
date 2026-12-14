@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8"/>
+        <link rel="icon" href="imagens/favicon.ico"/>
+        <title>Aprenda Python</title>
+        <link rel="stylesheet" href="css/estilo.css"/>
+    </head>
+    <body>
+        <div>
+            <header>
+                <h1>Aprenda Python</h1>
+                <menu>
+                    <li><a href="index.html">Página Inicial</a></li>
+                    <li><a href="contato.html">Contato!</a></li>
+                    <li><a href="tudo-sobre-python-1.html">Tudo sobre Python Parte 1!</a></li>
+                    <li><a href="tudo-sobre-python-2.html">Tudo sobre Python Parte 2!</a></li>
+                    <li><a href="tudo-sobre-python-3.html">Tudo sobre Python Parte 3!</a></li>
+                    <li><a href="tudo-sobre-python-4.html">Tudo sobre Python Parte 4!</a></li>
+                    <li><a href="tudo-sobre-python-5.html">Tudo sobre Python Parte 5!</a></li>
+                    <li><a href="tudo-sobre-python-6.html">Tudo sobre Python Parte 6!</a></li>
+                    <li><a href="tudo-sobre-python-7.html">Tudo sobre Python Parte 7!</a></li>
+                    <li><a href="tudo-sobre-python-8.html">Tudo sobre Python Parte 8!</a></li>
+                </menu>
+            </header>
+
+<h2>Objetos SQLite em Python - Parte 4</h2>
+
+<h3>O que é ORM? Entenda o Mapeamento Objeto-Relacional em Python</h3>
+
+<p>Quando fazemos o acesso com o SQLite, usamos o connect e o cursor, e com ele podemos escrever comandos SQL, executar o cursor e pegar os registros um por um e tratamos os dados que vem numa tupla. Mas temos um jeito mais intuitivo para fazer tudo isso, usando a ORM.</p>
+
+<p>ORM é a sigla de Object Relational Mapping (em português, Mapeamento de Objeto Relacional). Essa <q>camada</q> vem com bastante código já pronto, simplificando o desenvolvimento de aplicações Python com banco de dados, de forma mais segura, ágil e intuitiva.</p>
+
+<p>PS: O ORM não precisa trabalhar só com SQLite, podemos usar outros bancos como o MySQL ou o PostgreSQL.</p>
+
+<p>Com SQLite puro, tínhamos o SQLite engine, o módulo sqlite3, os comandos SQL, a descarga em tupla e a interface, nessa ordem.</p>
+
+<p>No caso, apenas teremos o mecanismo SQLite abaixo, a interface acima, e no meio, o Modelo ORM (seu <q>miolo</q>), facilitando o uso que antes era feito com SQLite puro. Dentro do ORM temos várias coisas, que podem variar de um pra outro, como metaclasses, database binding, query builder e hydration).</p>
+
+<p>Antes, pra criar uma tabela, devíamos fazer assim com SQL puro:</p>
+
+<pre>
+<code>
+sql = """create table if not exists pessoas (
+    cod integer primary key autoincrement,
+    nome varchar(100) not null,
+    altura real not null
+)"""
+
+cursor.execute(sql)
+</code>
+</pre>
+
+<p>Utilizando um ORM, podemos criar classes para facilitar a manipulação de bancos de dados, usando classes e objetos, por exemplo:</p>
+
+<pre>
+<code>
+class Pessoa(Model):
+    nome = CharField()
+    altura = FloatField()
+    
+Pessoa.create_table()
+</code>
+</pre>
+
+<p>Com o comando acima, já criamos uma tabela.</p>
+
+<p>Outro exemplo com inserção de dados:</p>
+
+<pre>
+<code>
+sql = "insert into pessoas (nome, altura) values (?, ?)"
+
+cursor.execute(sql, ("João", 1.75))
+</code>
+</pre>
+
+<p>Com ORM:</p>
+
+<pre>
+<code>
+Pessoa.create(nome = "João", altura = 1.75)
+</code>
+</pre>
+
+<p>E usando o ORM, continuamos protegidos contra SQL injection</p>
+
+<p>Outro exemplo com select:</p>
+
+<pre>
+<code>
+sql = "select * from pessoas order by nome"
+
+cursor.execute(sql)
+
+for dado in cursor:
+    print(f"{dado[0]} {dado[1]}")
+</code>
+</pre>
+
+<p>Com ORM:</p>
+
+<pre>
+<code>
+grupo = Pessoa.select().order_by(Pessoa.nome)
+
+for p in grupo:
+    print(f"{p.nome} {p.altura}")
+</code>
+</pre>
+
+<p>E um exemplo com delete:</p>
+
+<pre>
+<code>
+sql = "delete from pessoas where id = ?"
+
+cursor.execute(sql, (323,))
+</code>
+</pre>
+
+<p>Com ORM:</p>
+
+<pre>
+<code>
+p = Pessoa.get_by_id(323)
+
+p.delete_instance()
+</code>
+</pre>
+
+<p>Isso funciona para os principais bancos de dados compatíveis com Python, pelo menos os baseados em SQL. O Peewee, por exemplo, é compatível com SQLite (que estamos usando), MySQL, PostgreSQL e CockroachDB. Outras ORM podem variar a compatibilidade, como a Pony ORM, que é melhor para buscas mais complexas e é compatível com Oracle SQL. O SQLalchemy é mais complicado, mas tem compatibilidade melhor com os principais bancos, inclusive o Oracle SQL e o SQL Server. Temos também o Tortoise ORM, que é melhor para múltiplos acessos simultâneos. Existem outras, mas essas são as principais. Vamos usar a Peewee, que é melhor pra quem está começando.</p>
+
+<p>As vantagens de usar ORM são essas:</p>
+
+<ul>
+    <li>Curva de aprendizado baixa.</li>
+    <li>Menos código repetitivo.</li>
+    <li>Segurança contra SQL injection.</li>
+    <li>Maior manutenibilidade.</li>
+    <li>Portabilidade de banco de dados.</li>
+    <li>Relacionamento simplificado.</li>
+</ul>
+
+<p>Em contrapartida, temos algumas desvantagens:</p>
+
+<ul>
+    <li>Camada extra de abstração.</li>
+    <li>Sobrecarga de desempenho.</li>
+    <li>Complexidade em consultas avançadas.</li>
+</ul>
+
+<p>Para instalar o Peewee, podemos usar o PIP (com <code>pip install peewee</code>, podendo especificar um banco, como <code>peewee[mysql]</code>) ou ir na lampadinha do PyCharm.</p>
+
+<ul>
+    <li><a href="objetos-sqlite-3.html">Parte Anterior da Matéria!</a></li>
+    <!--<li><a href="objetos-sqlite-5.html">Continuação da Matéria!</a></li>-->
+</ul>
+
+        </div>
+    </body>
+</html>
