@@ -84,7 +84,7 @@ Pessoa.create(nome = "João", altura = 1.75)
 </code>
 </pre>
 
-<p>E usando o ORM, continuamos protegidos contra SQL injection</p>
+<p>E usando o ORM, continuamos protegidos contra SQL injection.</p>
 
 <p>Outro exemplo com select:</p>
 
@@ -152,6 +152,122 @@ p.delete_instance()
 </ul>
 
 <p>Para instalar o Peewee, podemos usar o PIP (com <code>pip install peewee</code>, podendo especificar um banco, como <code>peewee[mysql]</code>) ou ir na lampadinha do PyCharm.</p>
+
+<h3>Como Criar um Banco SQLite Usando ORM com Peewee - Parte 1</h3>
+
+<p>Basicamente, pra criar um banco SQLite com o Peewee, faríamos assim:</p>
+
+<pre>
+<code>
+import peewee
+
+db = peewee.SqliteDatabase("banco.db3")
+
+class BaseModel(peewee.Model):
+    class Meta:
+        # Configurações gerais
+        pass
+    
+class Tabela(BaseModel):
+    # Atributos e campos
+    class Meta:
+        # Configurações específicas
+        pass
+
+db.connect()
+db.create_tables([Tabela])
+
+# Operações com o banco
+
+db.close()
+</code>
+</pre>
+
+<p>PS: Note que colocamos uma classe dentro de outra, isso é permitido no Python, em determinadas situações.</p>
+
+<p>No caso, podemos até simplificar mais, mas o BaseModel no caso acima, é mais útil quando temos mais de uma tabela no mesmo banco. Mas no nosso exemplo teremos uma tabela só.</p>
+
+<p>Vamos basicamente criar o banco assim:</p>
+
+<pre>
+<code>
+import peewee
+
+db = peewee.SqliteDatabase("cadastro.db3")
+
+class Pessoa(peewee.Model): # A classe criada herda de Model e forma a tabela de mesmo nome
+    nome = peewee.CharField(max_length = 40, unique = True, null = False) # Tipo e configurações da coluna
+    bairro = peewee.CharField(max_length = 50)
+    
+    class Meta:
+        database = db
+        tableName = "pessoas" # Se ocultar esse campo, ele terá o nome da classe Pessoa
+        
+db.connect()
+db.create_tables([Pessoa]) # Nome da classe, cria a tabela caso já não exista
+
+db.close()
+</code>
+</pre>
+
+<p>Ao rodar o código, ele criará o banco cadastro.db3, com a tabela especificada e as colunas especificas, com a primeira coluna sendo a id (chave primária) automaticamente.</p>
+
+<p>Coloque dois cadastros via SQLite mesmo dessa forma:</p>
+
+<pre>
+<code>
+insert into pessoas (nome, bairro) values
+('Gustavo', 'Marechal Deodoro'),
+('Gabriela', 'Madureira');
+</code>
+</pre>
+
+<p>E para visualizar os dados, coloque isso embaixo de todo o código, antes do <code>db.close()</code>:</p>
+
+<pre>
+<code>
+# Listagem de Pessoas:
+galera = Pessoa.select()
+
+for g in galera:
+    print(f"{g.nome} - {g.bairro}")
+</code>
+</pre>
+
+<p>Isso já tira a necessidade de decorar comandos de CRUD do SQL, como o select e o insert, nesse caso. Mas pra ver o comando select, podemos fazer assim:</p>
+
+<pre>
+<code>
+print(galera.sql())
+</code>
+</pre>
+
+<p>Podemos especificar um parâmetro para procurar um nome específico:</p>
+
+<pre>
+<code>
+# Listagem de Pessoas:
+galera = Pessoa.select().where(Pessoa.nome == "Juvenal")
+
+print(galera.sql())
+
+if galera.exists():
+    for g in galera:
+        print(f"{g.nome} - {g.bairro}")
+else:
+    print("Essa pessoa não foi encontrada!")
+
+db.close()
+</code>
+</pre>
+
+<p>No caso, ele ordenará pela chave primária (id), mas podemos fazer ele ordenar, por exemplo, por nome, assim:</p>
+
+<pre>
+<code>
+galera = Pessoa.select().order_by(Pessoa.nome)
+</code>
+</pre>
 
 <ul>
     <li><a href="objetos-sqlite-3.html">Parte Anterior da Matéria!</a></li>
