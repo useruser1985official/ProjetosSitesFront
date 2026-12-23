@@ -230,7 +230,7 @@ insert into pessoas (nome, bairro) values
 galera = Pessoa.select()
 
 for g in galera:
-    print(f"{g.nome} - {g.bairro}")
+    print(f"{g.nome} mora em {g.bairro}.")
 </code>
 </pre>
 
@@ -253,7 +253,7 @@ print(galera.sql())
 
 if galera.exists():
     for g in galera:
-        print(f"{g.nome} - {g.bairro}")
+        print(f"{g.nome} mora em {g.bairro}.")
 else:
     print("Essa pessoa não foi encontrada!")
 
@@ -266,6 +266,258 @@ db.close()
 <pre>
 <code>
 galera = Pessoa.select().order_by(Pessoa.nome)
+</code>
+</pre>
+
+<h3>CRUD, Tratamento de Erros e Conexões com Peewee - Parte 2</h3>
+
+<p>Para incluir um cadastro com o Peewee, coloque isso, antes da listagem de pessoas:</p>
+
+<pre>
+<code>
+# Inclusão de Pessoas:
+nova, status = Pessoa.get_or_create(nome = "André", bairro = "Botafogo") # Status recebe um booleano caso seja cadastrado corretamente
+
+if status:
+    print("Nova pessoa cadastrada com sucesso!")
+else:
+    print("Não consegui cadastrar a pessoa!")
+</code>
+</pre>
+
+<p>Entre inclusão e listagem, colocamos isso pra atualizar um dado, pelo ID:</p>
+
+<pre>
+<code>
+# Alteração de dados:
+pess = Pessoa.get_by_id(3)
+
+pess.nome = "Bárbara"
+pess.save()
+print("Registro atualizado com sucesso!")
+</code>
+</pre>
+
+<p>De forma melhor, tratando os erros:</p>
+
+<pre>
+<code>
+# Alteração de dados:
+try:
+    pess = Pessoa.get_by_id(3) # Tente alterar pra uma ID inexistente.
+
+    pess.nome = "Bárbara"
+    pess.save()
+    print("Registro atualizado com sucesso!")
+except Pessoa.DoesNotExist:
+    print("A pessoa a ser alterada não foi encontrada!")
+</code>
+</pre>
+
+<p>E para excluir, antes de listagem:</p>
+
+<pre>
+<code>
+# Exclusão de dados:
+try:
+    pess = Pessoa.get_by_id(4)
+
+    pess.delete_instance()
+    print("Registro apagado com sucesso!")
+except Pessoa.DoesNotExist:
+    print("A pessoa a ser excluída não foi encontrada!")
+</code>
+</pre>
+
+<p>Só que ali, nós estamos fazendo todas as operações de uma vez. O certo é fazer cada operação separada e depois fechar o banco depois que cada uma for concluída.</p>
+
+<p>Deixe a parte da inclusão assim:</p>
+
+<pre>
+<code>
+# Inclusão de Pessoas:
+try:
+    nova, status = Pessoa.get_or_create(nome = "André", bairro = "Botafogo") # Status recebe um booleano caso seja cadastrado corretamente
+
+    if status:
+        print("Nova pessoa cadastrada com sucesso!")
+    else:
+        print("Não consegui cadastrar a pessoa!")
+except Exception as e:
+    print(f"Algo deu errado: {e}.")
+</code>
+</pre>
+
+<p>Acima, deixe a criação da tabela assim:</p>
+
+<pre>
+<code>
+try:
+    db.create_tables([Pessoa]) # Nome da classe, cria a tabela caso já não exista
+except Exception as e:
+    print(f"Algo deu errado: {e}.")
+</code>
+</pre>
+
+<p>E retire o <code>db.connect()</code> logo acima desse código, retire também o <code>db.close()</code> no final. Assim nenhum banco será conectado nem fechado por padrão.</p>
+
+<p>Depois deixe a criação da tabela assim:</p>
+
+<pre>
+<code>
+try:
+    with db.connection_context():
+        db.create_tables([Pessoa]) # Nome da classe, cria a tabela caso já não exista
+        print("Tabela criada com sucesso!")
+except Exception as e:
+    print(f"Algo deu errado: {e}.")
+</code>
+</pre>
+
+<p>A de inclusão deixe assim:</p>
+
+<pre>
+<code>
+# Inclusão de Pessoas:
+try:
+    with db.connection_context():
+        nova, status = Pessoa.get_or_create(nome = "André", bairro = "Botafogo") # Status recebe um booleano caso seja cadastrado corretamente
+    
+        if status:
+            print("Nova pessoa cadastrada com sucesso!")
+        else:
+            print("Não consegui cadastrar a pessoa!")
+except Exception as e:
+    print(f"Algo deu errado: {e}.")
+</code>
+</pre>
+
+<p>A de alteração deixe assim:</p>
+
+<pre>
+<code>
+# Alteração de dados:
+try:
+    with db.connection_context():
+        pess = Pessoa.get_by_id(5)
+    
+        pess.nome = "Bárbara"
+        pess.save()
+        print("Registro atualizado com sucesso!")
+except Pessoa.DoesNotExist:
+    print("A pessoa a ser alterada não foi encontrada!")
+</code>
+</pre>
+
+<p>A de exclusão:</p>
+
+<pre>
+<code>
+# Exclusão de dados:
+try:
+    with db.connection_context():
+        pess = Pessoa.get_by_id(4)
+    
+        pess.delete_instance()
+        print("Registro apagado com sucesso!")
+except Pessoa.DoesNotExist:
+    print("A pessoa a ser excluída não foi encontrada!")
+</code>
+</pre>
+
+<p>E a listagem de pessoas:</p>
+
+<pre>
+<code>
+# Listagem de Pessoas:
+try:
+    with db.connection_context():
+        galera = Pessoa.select().order_by(Pessoa.nome)
+
+        print(galera.sql())
+
+        if galera.exists():
+            for g in galera:
+                print(f"{g.nome} mora em {g.bairro}.")
+        else:
+            print("Essa pessoa não foi encontrada!")
+except Exception as e:
+    print(f"Algo deu errado: {e}.")
+</code>
+</pre>
+
+<p>Usando o <code>db.connection_context()</code>, ele abrirá e fechará a conexão com o banco em cada operação, separadamente.</p>
+
+<p>Código completo:</p>
+
+<pre>
+<code>
+import peewee
+
+db = peewee.SqliteDatabase("cadastro.db3")
+
+class Pessoa(peewee.Model): # A classe criada herda de Model e forma a tabela de mesmo nome
+    nome = peewee.CharField(max_length = 40, unique = True, null = False) # Tipo e configurações da coluna
+    bairro = peewee.CharField(max_length = 50)
+
+    class Meta:
+        database = db # Os nomes dos atributos devem seguir estes.
+        table_name = "pessoas" # Se ocultar esse campo, ele terá o nome da classe Pessoa
+
+try:
+    with db.connection_context():
+        db.create_tables([Pessoa]) # Nome da classe, cria a tabela caso já não exista
+        print("Tabela criada com sucesso!")
+except Exception as e:
+    print(f"Algo deu errado: {e}.")
+
+# Inclusão de Pessoas:
+try:
+    with db.connection_context():
+        nova, status = Pessoa.get_or_create(nome = "André", bairro = "Botafogo") # Status recebe um booleano caso seja cadastrado corretamente
+
+        if status:
+            print("Nova pessoa cadastrada com sucesso!")
+        else:
+            print("Não consegui cadastrar a pessoa!")
+except Exception as e:
+    print(f"Algo deu errado: {e}.")
+
+# Alteração de dados:
+try:
+    with db.connection_context():
+        pess = Pessoa.get_by_id(5)
+
+        pess.nome = "Bárbara"
+        pess.save()
+        print("Registro atualizado com sucesso!")
+except Pessoa.DoesNotExist:
+    print("A pessoa a ser alterada não foi encontrada!")
+
+# Exclusão de dados:
+try:
+    with db.connection_context():
+        pess = Pessoa.get_by_id(4)
+
+        pess.delete_instance()
+        print("Registro apagado com sucesso!")
+except Pessoa.DoesNotExist:
+    print("A pessoa a ser excluída não foi encontrada!")
+
+# Listagem de Pessoas:
+try:
+    with db.connection_context():
+        galera = Pessoa.select().order_by(Pessoa.nome)
+
+        print(galera.sql())
+
+        if galera.exists():
+            for g in galera:
+                print(f"{g.nome} mora em {g.bairro}.")
+        else:
+            print("Essa pessoa não foi encontrada!")
+except Exception as e:
+    print(f"Algo deu errado: {e}.")
 </code>
 </pre>
 
