@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8"/>
+        <link rel="icon" href="imagens/favicon.ico"/>
+        <title>Aprenda Python</title>
+        <link rel="stylesheet" href="css/estilo.css"/>
+    </head>
+    <body>
+        <div>
+            <header>
+                <h1>Aprenda Python</h1>
+                <menu>
+                    <li><a href="index.html">Página Inicial</a></li>
+                    <li><a href="contato.html">Contato!</a></li>
+                    <li><a href="tudo-sobre-python-1.html">Tudo sobre Python Parte 1!</a></li>
+                    <li><a href="tudo-sobre-python-2.html">Tudo sobre Python Parte 2!</a></li>
+                    <li><a href="tudo-sobre-python-3.html">Tudo sobre Python Parte 3!</a></li>
+                    <li><a href="tudo-sobre-python-4.html">Tudo sobre Python Parte 4!</a></li>
+                    <li><a href="tudo-sobre-python-5.html">Tudo sobre Python Parte 5!</a></li>
+                    <li><a href="tudo-sobre-python-6.html">Tudo sobre Python Parte 6!</a></li>
+                    <li><a href="tudo-sobre-python-7.html">Tudo sobre Python Parte 7!</a></li>
+                    <li><a href="tudo-sobre-python-8.html">Tudo sobre Python Parte 8!</a></li>
+                </menu>
+            </header>
+
+<h2>Objetos SQLite em Python - Parte 5</h2>
+
+<h3>Criando um Sistema Escolar com Banco de Dados</h3>
+
+<p>Para exercitar o aprendizado de banco de dados com o ORM Peewee, vamos criar um sistema escolar de cadastro de alunos.</p>
+
+<p>Ele terá as opções de cadastrar, listar, buscar, atualizar e excluir aluno. Ele exibirá os dados dentro de uma tabela em ordem alfabética e mostrará o ano de nascimento, calculando a idade, e o coeficiente de rendimento (CR) será exibido em verde caso a nota seja alta e em vermelho caso seja baixo. Ele também terá tratamento para erros como o de CR maior do que 10, o de cadastro não encontrado e de ano inválido.</p>
+
+<p>Teremos três arquivos Python, o models.py, o crud.py e o main. Deixe o main assim:</p>
+
+<pre>
+<code>
+from rich import print
+from rich.panel import Panel
+from rich.table import Table
+from rich.console import Console
+from crud import *
+from models import *
+
+def main():
+    pass
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<p>No models, coloque essas importações:</p>
+
+<pre>
+<code>
+from datetime import date
+from peewee import *
+</code>
+</pre>
+
+<p>E no crud, coloque essas:</p>
+
+<pre>
+<code>
+from datetime import date
+from models import *
+</code>
+</pre>
+
+<p>No main, deixe assim (rode com a opção emulate terminal):</p>
+
+<pre>
+<code>
+def exibirMenu() -&gt; None:
+    conteudo = (
+        "[bold green]1[/] - Cadastrar Novo Aluno :memo:\n"
+        "[bold green]2[/] - Listar Todos os Alunos :clipboard:\n"
+        "[bold green]3[/] - Buscar Aluno por Nome :mag:\n"
+        "[bold green]4[/] - Atualizar CR do Aluno :pencil:\n"
+        "[bold green]5[/] - Excluir Aluno :wastebasket:\n"
+        "[bold red]0[/] - Sair do Sistema :door:"
+    )
+
+    painel = Panel(conteudo)
+
+    print(painel)
+
+def main():
+    exibirMenu()
+
+if __name__ == "__main__":
+    main()
+</code>
+</pre>
+
+<p>Na variável painel, deixe assim:</p>
+
+<pre>
+<code>
+painel = Panel(conteudo, title = "[bold yellow]SISTEMA ESCOLAR[/]", subtitle = "[dim]Escolha Uma das Opções[/]", border_style = "blue", padding = (1, 2),)
+</code>
+</pre>
+
+<p>E o main deixe assim:</p>
+
+<pre>
+<code>
+def main():
+    while True:
+        exibirMenu()
+
+        opcao = str(input("\nEscolha uma Opção: ")).strip()
+
+        match opcao:
+            case "1":
+                pass
+            case "2":
+                pass
+            case "3":
+                pass
+            case "4":
+                pass
+            case "5":
+                pass
+            case "0":
+                print("\n[bold cyan]Encerrando o sistema! Até logo! :wave:[/]")
+                break
+            case _:
+                print("\n[bold red]:warning: Opção INVÁLIDA![/]")
+                pausar()
+</code>
+</pre>
+
+<p>Claro, acima do main, não esqueça de criar a função pausar:</p>
+
+<pre>
+<code>
+def pausar() -&gt; None:
+    print("")
+
+    cons = Console()
+    cons.input("[dim]Pressione &lt;ENTER&gt; para continuar...[/]")
+</code>
+</pre>
+
+<ul>
+    <li><a href="objetos-sqlite-4.html">Parte Anterior da Matéria!</a></li>
+    <li><a href="objetos-sqlite-6.html">Continuação da Matéria!</a></li>
+</ul>
+
+        </div>
+    </body>
+</html>

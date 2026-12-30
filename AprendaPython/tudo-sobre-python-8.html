@@ -485,6 +485,19 @@ print(f"[cyan]Senha criptografada:[/] [green]{senha}[/]")
 
 <p>PS: Ele não funciona sem a opção Emulate Terminal.</p>
 
+<p>Podemos usar formatações com Rich no input também, assim:</p>
+
+<pre>
+<code>
+from rich.console import Console
+
+cons = Console( )
+nome = cons.input("[bold cyan]Digite seu nome: [/]").strip( )
+
+cons.print(f"[green]Olá, {nome}![/]")
+</code>
+</pre>
+
 <ul>
     <li><a href="tudo-sobre-python-7.html">Parte Anterior da Matéria!</a></li>
     <!--<li><a href="tudo-sobre-python-9.html">Continuação da Matéria!</a></li>-->
